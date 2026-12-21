@@ -212,6 +212,22 @@ body.in-login .note,body.in-login .foot{display:none}
 #intro.final .in-skip{display:none}
 @media(max-width:480px){#intro .in-ko{letter-spacing:1px;font-size:12px;white-space:nowrap}}
 
+</style><style>.cloud #lvSel{display:none}
+.hwcard{background:#fff7d6;border:3px solid #f6a623;border-radius:20px;padding:12px 14px;margin-bottom:14px}
+.hwcard h3{margin:0 0 8px;font-family:var(--fd);font-size:22px;color:#b86b00}
+.hwrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-top:1px dashed #f0c46a}.hwrow:first-of-type{border-top:0}
+.hwl-wrap{display:flex;flex-wrap:wrap;gap:4px}
+.hwl{display:inline-block;min-width:32px;padding:3px 8px;border-radius:99px;color:#fff;font-family:var(--fd);font-size:20px;text-align:center;opacity:.9}.hwl.ok{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px #2bb3a3}
+.hwnote{flex:1 1 140px;font-size:16px}.hwbtns{display:flex;flex-wrap:wrap;gap:6px}.hwbtns .btn{padding:6px 12px;font-size:15px}
+.camrow{text-align:center;margin-top:12px}.camb{font-size:18px;padding:10px 20px;background:#e8f7f4;border-color:#2bb3a3}
+#camov{position:fixed;inset:0;z-index:90;background:rgba(10,40,36,.78);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.cambox{background:#fff;border-radius:22px;padding:16px 18px;width:min(520px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cambox h3{margin:0 0 8px;font-family:var(--fd);font-size:22px}
+.camv{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:4/3}.camv video{width:100%;height:100%;object-fit:cover;display:block}.camv video#cV{transform:scaleX(-1)}
+.camcd{position:absolute;right:12px;top:6px;color:#fff;font-family:var(--fd);font-size:56px;text-shadow:0 3px 0 rgba(0,0,0,.5)}
+.camact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.camact .btn{text-decoration:none}
+.camck{display:flex;gap:8px;align-items:flex-start;text-align:left;margin:10px 0;font-size:16px}.camck input{width:22px;height:22px;flex:none}
+.camact a.btn{color:var(--ink,#222);display:inline-flex;align-items:center}
 </style></head><body><canvas id="cf"></canvas>
 <div id="intro" role="dialog" aria-label="ALPHATORY"><i class="sp" style="left:12%;top:18%"></i><i class="sp" style="left:80%;top:12%;animation-delay:.7s"></i><i class="sp" style="left:70%;top:46%;animation-delay:1.4s;width:20px;height:20px"></i><i class="sp" style="left:22%;top:62%;animation-delay:2s"></i><i class="sp" style="left:88%;top:70%;animation-delay:.3s"></i>
 <div class="in-dark" id="introDark"></div><canvas id="introWords"></canvas>
@@ -313,7 +329,7 @@ function renderHome(){const k=TONE==="k",h=$("#v-home");
  h.querySelectorAll("#nSeg button").forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;save();renderHome()});h.querySelectorAll("#mSeg button").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();renderHome()});
  h.querySelectorAll(".act").forEach(b=>b.onclick=()=>{const a=b.dataset.a;a==="quiz"?startQuiz():a==="balloon"?startBalloon():a==="spell"?startSpell():view(a)})}
 const xpPct=()=>{const l=lvl(),a=40*(l-1)**2,b=40*l**2;return Math.round((S.xp-a)/(b-a)*100)};
-const lsOf=()=>WK.find(w=>w.id===S.lv).ls.split("");
+const lsOf=()=>window.HWLS||WK.find(w=>w.id===S.lv).ls.split("");
 /* ---------- 퀴즈 ---------- */
 function letterChoices(c,upper,n){const lc=c.toLowerCase();let pool=(CONF[lc]||"").split("");pool=shuf(pool.concat(shuf("abcdefghijklmnopqrstuvwxyz".split(""))));const out=[lc];for(const p of pool){if(out.length>=n)break;if(!out.includes(p))out.push(p)}return shuf(out).map(x=>upper?x.toUpperCase():x)}
 const XW=L=>DATA[L].words.find(w=>w.w[0].toUpperCase()===L)||DATA[L].words[0];
@@ -452,6 +468,102 @@ paint();
 /* 인트로가 없어졌거나 건너뛴 뒤 첫 터치에서 시작 */
 ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{if(!document.getElementById("intro")||document.getElementById("intro").classList.contains("out"))start()},{capture:true}));
 })();
+/* ---- 구글시트 연동: 명단 로그인 · 숙제 · 학습 기록 · 입 모양 영상 (app.js와 같은 범위에서 실행) ---- */
+(function(){
+const BAKED="";
+const API=(()=>{try{const q=new URLSearchParams(location.search).get("api");if(q&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(q))localStorage.setItem("alphatory.api",q)}catch(e){}
+ if(/^https:\/\//.test(BAKED))return BAKED;try{return localStorage.getItem("alphatory.api")||""}catch(e){return""}})();
+const CLOUD=window.CLOUD={api:API,user:null,hw:[],hwId:"",act:""};
+if(API)document.documentElement.classList.add("cloud");
+const post=b=>fetch(API,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stamp=()=>new Date().toISOString();
+
+/* 1) 로그인: 시트 '명단'에 있는 이름·비밀번호만 */
+document.addEventListener("submit",ev=>{
+ if(!API||ev.target.id!=="loginForm")return;ev.preventDefault();ev.stopImmediatePropagation();
+ const n=$("#loginName").value.trim(),p=$("#loginPin").value.trim(),msg=$("#loginMsg"),btn=ev.target.querySelector("button[type=submit],button.primary");
+ const bad=t=>{msg.textContent=t;msg.className="login-msg bad";if(btn)btn.disabled=false};
+ if(!n)return bad("닉네임을 써 주세요!");if(!/^\d{4}$/.test(p))return bad("비밀번호는 숫자 4자리예요.");
+ msg.textContent="확인하고 있어요…";msg.className="login-msg";if(btn)btn.disabled=true;
+ post({auth:{name:n,pin:p,when:stamp()}}).then(r=>{
+  if(!r||!r.ok)return bad((r&&r.msg)||"로그인하지 못했어요. 선생님께 물어봐요.");
+  CLOUD.user={name:r.user.name,cls:r.user.cls||"",pin:p,level:r.user.level};CLOUD.hw=r.homework||[];CLOUD.hwId="";
+  const m=/초등/.test(r.user.level||"")?"e":"k";msg.textContent="";msg.className="login-msg";$("#loginPin").value="";if(btn)btn.disabled=false;
+  begin(m,{name:CLOUD.user.name,cls:CLOUD.user.cls,pin:p});
+ }).catch(()=>bad("인터넷 연결을 확인해 주세요."));
+},true);
+
+/* 2) 학습 기록: 문항 정답 여부, 세션 결과, 글자 학습, 영상 → 시트 '학습기록' */
+const QK="alphatory.outbox",ob=()=>{try{return JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){return[]}},sv=q=>{try{localStorage.setItem(QK,JSON.stringify(q.slice(-600)))}catch(e){}};
+const me=()=>CLOUD.user?CLOUD.user.name+"|"+CLOUD.user.cls:"";
+function log(ev){if(!API||!CLOUD.user)return;ev.t=stamp();ev.o=me();ev.hw=CLOUD.hwId||"";ev.lv=TONE==="k"?"유치부":"초등부";const q=ob();q.push(ev);sv(q);if(q.length>=8)flush()}
+let busy=false;
+function flush(){if(!API||busy||!CLOUD.user)return;const all=ob(),mine=all.filter(e=>e.o===me());if(!mine.length)return;busy=true;const u=CLOUD.user;
+ post({events:mine,user:{name:u.name,cls:u.cls,pin:u.pin}}).then(r=>{if(r&&r.ok){const sent=new Set(mine.map(e=>e.t+e.k));sv(ob().filter(e=>!(e.o===me()&&sent.has(e.t+e.k))))}}).catch(()=>{}).finally(()=>{busy=false})}
+setInterval(flush,20000);addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});addEventListener("pagehide",flush);
+const ob0=$("#outB");if(ob0)ob0.addEventListener("click",()=>{flush();CLOUD.user=null;CLOUD.hw=[];CLOUD.hwId=""},true);
+const _bump=bump;bump=function(L,ok){log({k:"ans",act:CLOUD.act,L,ok:ok?1:0});return _bump.apply(this,arguments)};
+const _fin=finish;finish=function(o){log({k:"end",act:CLOUD.act,good:o.good||0,total:o.total||0,pts:Math.round(o.pts||0),sec:o.sec||0,wr:[...new Set(o.wr||[])].join("")});flush();return _fin.apply(this,arguments)};
+const _sq=startQuiz;startQuiz=function(s){CLOUD.act=s?"글자퀴즈":"퀴즈";return _sq.apply(this,arguments)};
+const _sb=startBalloon;startBalloon=function(){CLOUD.act="풍선";return _sb.apply(this,arguments)};
+const _ss=startSpell;startSpell=function(){CLOUD.act="단어만들기";return _ss.apply(this,arguments)};
+const seen={};
+
+/* 3) 숙제 카드 (홈 화면 맨 위) */
+const _rh=renderHome;renderHome=function(){window.HWLS=null;CLOUD.hwId="";_rh.apply(this,arguments);hwCard()};
+function hwCard(){const hw=CLOUD.hw||[];if(!hw.length)return;const p=$("#v-home .panel");if(!p)return;const k=TONE==="k";
+ const card=document.createElement("div");card.className="hwcard";
+ card.innerHTML=`<h3>📝 선생님 숙제</h3>`+hw.map(h=>{const ls=(h.letters||"").split("");
+  const chips=ls.map(L=>{const done=S.stk&&S.stk[L];return `<span class="hwl ${done?"ok":""}" style="background:${COL(L)}">${L}${done?"✔":""}</span>`}).join("");
+  return `<div class="hwrow"><div class="hwl-wrap">${chips}</div><div class="hwnote">${esc(h.note||"")}${h.due?` <small>(~${esc(h.due)})</small>`:""}</div>
+  <div class="hwbtns"><button class="btn primary" data-hw="${esc(h.id)}" data-a="quiz">🎯 퀴즈</button><button class="btn" data-hw="${esc(h.id)}" data-a="balloon">🎈 풍선</button>${k?"":`<button class="btn" data-hw="${esc(h.id)}" data-a="spell">⌨️ 단어</button>`}<button class="btn" data-hw="${esc(h.id)}" data-a="learn">🔤 글자</button></div></div>`}).join("")+
+  `<small class="muted">별 스티커를 모으면 ✔가 붙어요!</small>`;
+ p.insertBefore(card,p.firstChild);
+ card.querySelectorAll("button[data-hw]").forEach(b=>b.onclick=()=>{const h=hw.find(x=>String(x.id)===b.dataset.hw);if(!h)return;window.HWLS=h.letters.split("");CLOUD.hwId=h.id;const a=b.dataset.a;
+  if(a==="quiz")startQuiz();else if(a==="balloon")startBalloon();else if(a==="spell")startSpell();else{curL=window.HWLS[0];view("learn")}})}
+
+/* 4) 글자 학습 기록 + 입 모양 찍기 버튼 */
+const _rl=renderLearn;renderLearn=function(){_rl.apply(this,arguments);if(!seen[curL]){seen[curL]=1;log({k:"learn",L:curL})}
+ const box=$("#v-learn");if(!box)return;const row=document.createElement("div");row.className="camrow";
+ row.innerHTML=`<button class="btn camb" id="camB">🎥 ${curL}${curL.toLowerCase()} 입 모양 찍기</button>`;box.appendChild(row);$("#camB").onclick=()=>openCam(curL)};
+
+/* 5) 입 모양 카메라 (6초 이내 짧은 영상) */
+const MAXS=6,mimes=["video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+const pickMime=()=>window.MediaRecorder?mimes.find(m=>MediaRecorder.isTypeSupported(m))||"":"";
+function openCam(L){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return toast("이 기기에서는 카메라를 쓸 수 없어요. (크롬·사파리 최신 버전, https 주소에서 가능해요)");
+ const d=DATA[L],ck="alphatory.camok",ov=document.createElement("div");ov.id="camov";document.body.appendChild(ov);let stream=null,rec=null,chunks=[],blob=null,tmr=0,url="";
+ const close=()=>{clearInterval(tmr);try{rec&&rec.state==="recording"&&rec.stop()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);ov.remove()};
+ const consent=()=>{let ok=false;try{ok=localStorage.getItem(ck)==="1"}catch(e){}return ok};
+ function askConsent(){ov.innerHTML=`<div class="cambox"><h3>🎥 입 모양 영상 안내</h3><p>내 얼굴이 나오는 짧은 영상(최대 ${MAXS}초)을 찍어서 <b>선생님께만</b> 올려요. 학습 확인에만 쓰고 다른 곳에 공개하지 않아요.</p><label class="camck"><input type="checkbox" id="ckA"> 보호자(또는 본인)가 영상 촬영·업로드에 동의해요</label><div class="camact"><button class="btn" id="cX">닫기</button><button class="btn primary" id="cG" disabled>카메라 켜기</button></div></div>`;
+  $("#ckA").onchange=e=>{$("#cG").disabled=!e.target.checked};$("#cX").onclick=close;$("#cG").onclick=()=>{try{localStorage.setItem(ck,"1")}catch(e){}start()}}
+ async function start(){ov.innerHTML=`<div class="cambox"><p>카메라를 켜고 있어요…</p></div>`;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:true})}catch(e){ov.innerHTML=`<div class="cambox"><h3>카메라를 켜지 못했어요</h3><p>주소창의 카메라 허용을 눌러 주세요.</p><div class="camact"><button class="btn" id="cX">닫기</button></div></div>`;$("#cX").onclick=close;return}
+  const wsel=d.words.map((w,i)=>`<option value="${esc(w.w)}">${esc(w.w)}</option>`).join("");
+  ov.innerHTML=`<div class="cambox"><h3><span style="color:${COL(L)};font-family:var(--fd);font-size:34px">${L}${L.toLowerCase()}</span> 입 모양 따라 하기</h3>
+   <div class="camv"><video id="cV" autoplay muted playsinline></video><div class="camcd" id="cD"></div></div>
+   <p class="muted" style="margin:6px 0">소리 [${esc(d.ko_sound)}]를 크게 말하며 입 모양을 보여 줘요. 단어도 골라요 →
+   <select id="cW" aria-label="단어"><option value="">(글자만)</option>${wsel}</select></p>
+   <div class="camact"><button class="btn" id="cX">닫기</button><button class="btn" id="cH">🔊 들어보기</button><button class="btn primary" id="cR">● 녹화 시작</button></div></div>`;
+  const v=$("#cV");v.srcObject=stream;$("#cX").onclick=close;$("#cH").onclick=()=>{const w=$("#cW").value;say(w||(SND&&SND[L])||d.words.slice(0,3).map(x=>x.w).join(", "),.7)};$("#cR").onclick=record}
+ function record(){const mime=pickMime();chunks=[];try{rec=new MediaRecorder(stream,Object.assign({videoBitsPerSecond:500000,audioBitsPerSecond:48000},mime?{mimeType:mime}:{}))}catch(e){rec=new MediaRecorder(stream)}
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=review;rec.start(1000);
+  let left=MAXS;const cd=$("#cD");cd.textContent=left;$("#cR").textContent="■ 그만";$("#cR").onclick=()=>{try{rec.stop()}catch(e){}};$("#cH").disabled=true;
+  tmr=setInterval(()=>{left--;cd.textContent=left>0?left:"";if(left<=0){clearInterval(tmr);try{rec.stop()}catch(e){}}},1000)}
+ function review(){clearInterval(tmr);const w=$("#cW")?$("#cW").value:"";blob=new Blob(chunks,{type:rec.mimeType||pickMime()||"video/webm"});url=URL.createObjectURL(blob);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  const can=!!API&&!!CLOUD.user;
+  ov.innerHTML=`<div class="cambox"><h3>${L}${L.toLowerCase()} 영상 확인</h3><div class="camv"><video id="cP" src="${url}" controls playsinline></video></div><div class="muted" id="cMsg" style="margin:6px 0">${can?"마음에 들면 선생님께 올려요!":"선생님 연결 전이라 올리기는 안 돼요. 내 기기에 저장할 수 있어요."}</div>
+   <div class="camact"><button class="btn" id="cX">닫기</button><button class="btn" id="cA">↺ 다시 찍기</button><a class="btn" id="cS" download="mouth_${L}.${/mp4/.test(blob.type)?"mp4":"webm"}" href="${url}">💾 저장</a>${can?`<button class="btn primary" id="cU">⬆ 올리기</button>`:""}</div></div>`;
+  $("#cX").onclick=close;$("#cA").onclick=()=>{URL.revokeObjectURL(url);url="";start()};
+  if(can)$("#cU").onclick=()=>upload(w)}
+ function upload(w){const b=$("#cU"),m=$("#cMsg");b.disabled=true;m.textContent="올리는 중… 잠시만요!";const fr=new FileReader();
+  fr.onload=()=>{const rs=String(fr.result),data=rs.slice(rs.indexOf("base64,")+7),u=CLOUD.user;
+   post({video:{name:u.name,cls:u.cls,pin:u.pin,L,word:w,mime:blob.type,data,when:stamp()}}).then(r=>{if(r&&r.ok){m.textContent="선생님께 올렸어요! 🎉 잘했어요!";SFX.fan();log({k:"video",L});flush();b.remove()}else{b.disabled=false;m.textContent=(r&&r.msg)||"올리지 못했어요. 다시 눌러 봐요."}}).catch(()=>{b.disabled=false;m.textContent="인터넷 연결을 확인하고 다시 눌러 봐요."})};
+  fr.readAsDataURL(blob)}
+ consent()?start():askConsent()}
+})();
+
 TONE="k";showScreen("login");
 /* ---- 사이트워드식 인트로 (단어 날아오기 → 하루 등장 → 로고 → 시작 화면 + 음악) ---- */
 (function(){
