@@ -371,7 +371,7 @@ function confetti(n=90){const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth
  (function st(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<140)requestAnimationFrame(st);else x.clearRect(0,0,c.width,c.height)})()}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 /* ---------- 로그인 (sight-words 로그인 템플릿) ---------- */
-const BUB={k:"안녕! 나는 하루야 👋<br>닉네임과 비밀번호를 써 줘!",e:"안녕! 나는 하루야 👋<br>닉네임과 비밀번호를 써 줘!"};
+const BUB={k:"안녕! 나는 하루 키즈야 👋<br>닉네임과 비밀번호를 써 줘!",e:"안녕! 나는 신입생 하루야 👋<br>닉네임과 비밀번호를 써 줘!"};
 function showScreen(s){document.body.classList.toggle("in-login",s==="login");document.body.className=(s==="app"?"mode-"+TONE:"")+(s==="login"?" in-login lv-"+TONE:"");$("#v-login").hidden=s!=="login";if(s==="login"){["home","play","learn","stickers"].forEach(k=>$("#v-"+k).hidden=true);$("#mb").hidden=true;$("#who").textContent="닉네임을 쓰고 들어가요";$("#lbub").innerHTML=BUB[TONE];$("#lharu").className="haru-anim "+(TONE==="k"?"hk":"he");document.querySelectorAll("#lvSel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===TONE));$("#loginMsg").textContent="";$("#loginMsg").className="login-msg";if(!matchMedia("(pointer: coarse)").matches)setTimeout(()=>$("#loginName").focus(),0);$("#lh").textContent="닉네임과 비밀번호를 쓰고 시작해요!"}}
 document.querySelectorAll("#lvSel button").forEach(b=>b.onclick=()=>{TONE=b.dataset.m;showScreen("login");say(TONE==="k"?"Kindergarten":"Elementary",.8,3)});
 $("#loginForm").onsubmit=ev=>{ev.preventDefault();const n=$("#loginName").value.trim(),p=$("#loginPin").value.trim(),msg=$("#loginMsg");const bad=t=>{msg.textContent=t;msg.className="login-msg bad";void msg.offsetWidth};
@@ -382,7 +382,7 @@ $("#outB").onclick=()=>{stopAll();showScreen("login")};
 $("#muteB").onclick=()=>{G.mute=G.mute?0:1;gsave();muteLbl()};const muteLbl=()=>$("#muteB").textContent=G.mute?"🔇 소리 꺼짐":"🔊 소리 켜짐";
 function begin(m,u){TONE=m;U=u;KEY="alphatory_v2_"+m+"_"+u.name+"_"+(u.cls||"");S=Object.assign({pts:0,xp:0,streak:0,best:0,st:{},stk:{},wrong:[],read:{},heard:{},lv:"W1",n:10,mode:"smart",day:"",days:0,games:0},JSON.parse(localStorage.getItem(KEY)||"{}"));
  const td=today(),yd=today(864e5);if(S.day!==td){S.days=S.day===yd?S.days+1:1;S.day=td}S.streak=0;save();
- showScreen("app");$("#mb").hidden=false;$("#mb").textContent=m==="k"?"유치부":"초등부";$("#who").textContent=m==="k"?`${u.av||"🐨"} ${u.name}, 안녕!`:`${u.name}${u.cls?" · "+u.cls:""} | 📅 ${S.days}일 연속 출석`;muteLbl();view("home");setTimeout(()=>sayKo(m==="k"?"안녕! 나는 하루야. 같이 알파벳 친구들을 만나러 가자!":"안녕! 알파벳 친구들을 만나러 가 볼까?"),400)}
+ showScreen("app");$("#mb").hidden=false;$("#mb").textContent=m==="k"?"유치부":"초등부";$("#who").textContent=m==="k"?`${u.av||"🐨"} ${u.name}, 안녕!`:`${u.name}${u.cls?" · "+u.cls:""} | 📅 ${S.days}일 연속 출석`;muteLbl();view("home");setTimeout(()=>sayKo(m==="k"?"안녕! 나는 하루 키즈야. 같이 알파벳 친구들을 만나러 가자!":"안녕! 알파벳 친구들을 만나러 가 볼까?"),400)}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const lvl=()=>Math.floor(Math.sqrt(S.xp/40))+1;
 function head(){const k=TONE==="k";$("#lvl").innerHTML=`<button type="button" class="lvname">Lv.${lvl()}</button><div class="bar"><i style="width:${xpPct()}%"></i></div><div class="stats"><span class="pill"><small>${k?"STAR":"LEVEL UP"}</small>${S.pts}</span><span class="pill"><small>COMBO</small>${S.streak}</span><span class="pill"><small>STICKER</small>${Object.keys(S.stk).length}</span></div>`}
