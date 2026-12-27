@@ -211,7 +211,7 @@ body.in-login.lv-e .login-row .btn.primary:active{box-shadow:0 2px 0 #084840}
 @keyframes introPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 #intro .sp{position:absolute;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:introTw 3s ease-in-out infinite}
 @keyframes introTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.1)}}
-#intro .in-dark{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#10312e 0%,#04100f 70%)}
+#intro .in-dark{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#f6fbfa 55%,#e4f3f0 100%)}
 #intro #introWords{position:absolute;inset:0;width:100%;height:100%}
 #intro .in-herow{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;will-change:transform}
 #intro .in-hero{position:absolute;left:0;top:0;height:min(58vh,520px);aspect-ratio:380/300;margin:0;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));background-size:400% 100%;animation:flyFr4 .8s steps(4) infinite}
@@ -238,7 +238,7 @@ body.in-login.lv-e .login-row .btn.primary:active{box-shadow:0 2px 0 #084840}
 #intro.final .in-num{animation:numGlow 2.6s ease-in-out infinite}
 @keyframes numGlow{0%,100%{text-shadow:0 6px 0 #d18c0e,0 12px 14px rgba(0,0,0,.2)}50%{text-shadow:0 6px 0 #d18c0e,0 0 26px rgba(255,236,160,.95),0 0 56px rgba(255,255,255,.65)}}
 #intro .in-skip{position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;z-index:5}
-#intro.final .in-skip{display:none}
+#intro.final .in-skip{display:none}#intro .in-skip{background:rgba(14,109,98,.88);border-color:#0e6d62}
 @media(max-width:480px){#intro .in-ko{letter-spacing:1px;font-size:12px;white-space:nowrap}}
 
 </style><style>.cloud #lvSel{display:none}
@@ -935,19 +935,19 @@ const DOTS=Array.from({length:30},(_,i)=>({a:Math.random()*6.28,r:.25+Math.rando
 const stage=(t,now)=>{
  sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,W,H);
  const fadeIn=clamp(now/1200),boost=t>=T.kids?1.35:1,cxb=W/2,R=Math.max(26,Math.min(H*.085,W*.09,72)),cyb=Math.max(R*1.9,H*.17);
- sx.globalCompositeOperation="lighter";
+ sx.globalCompositeOperation="source-over";
  BEAM.forEach((b,i)=>{const ox=W*b[1],oy=-6,tx=W*(.5+(i-1.5)*.17)+Math.sin(now/1700+i*1.9)*W*.12,ty=H*.84,ang=Math.atan2(ty-oy,tx-ox),L=Math.hypot(tx-ox,ty-oy)*1.12,sp=.09+.02*Math.sin(now/900+i);
-  const gr=sx.createLinearGradient(ox,oy,ox+Math.cos(ang)*L,oy+Math.sin(ang)*L);gr.addColorStop(0,`rgba(${b[0]},${.34*fadeIn*boost})`);gr.addColorStop(1,`rgba(${b[0]},0)`);
+  const gr=sx.createLinearGradient(ox,oy,ox+Math.cos(ang)*L,oy+Math.sin(ang)*L);gr.addColorStop(0,`rgba(${b[0]},${.2*fadeIn*boost})`);gr.addColorStop(1,`rgba(${b[0]},0)`);
   sx.fillStyle=gr;sx.beginPath();sx.moveTo(ox,oy);sx.lineTo(ox+Math.cos(ang-sp)*L,oy+Math.sin(ang-sp)*L);sx.lineTo(ox+Math.cos(ang+sp)*L,oy+Math.sin(ang+sp)*L);sx.closePath();sx.fill();
-  const px=ox+Math.cos(ang)*L*.88,py=H*.86,pr=gr2(sx,px,py,W*.1,b[0],.28*fadeIn*boost);sx.fillStyle=pr;sx.beginPath();sx.ellipse(px,py,W*.1,H*.035,0,0,6.2832);sx.fill()});
+  const px=ox+Math.cos(ang)*L*.88,py=H*.86,pr=gr2(sx,px,py,W*.1,b[0],.22*fadeIn*boost);sx.fillStyle=pr;sx.beginPath();sx.ellipse(px,py,W*.1,H*.035,0,0,6.2832);sx.fill()});
  sx.globalCompositeOperation="source-over";
  /* 바닥(무대) */
- const fl=sx.createRadialGradient(W/2,H*.86,0,W/2,H*.86,W*.5);fl.addColorStop(0,"rgba(60,170,155,.55)");fl.addColorStop(.6,"rgba(20,80,74,.35)");fl.addColorStop(1,"rgba(0,0,0,0)");
+ const fl=sx.createRadialGradient(W/2,H*.86,0,W/2,H*.86,W*.5);fl.addColorStop(0,"rgba(43,179,163,.38)");fl.addColorStop(.6,"rgba(43,179,163,.18)");fl.addColorStop(1,"rgba(0,0,0,0)");
  sx.globalAlpha=fadeIn;sx.fillStyle=fl;sx.beginPath();sx.ellipse(W/2,H*.86,W*.5,H*.1,0,0,6.2832);sx.fill();sx.globalAlpha=1;
  /* 반사 빛 점 */
- sx.globalCompositeOperation="lighter";
+ sx.globalCompositeOperation="source-over";
  DOTS.forEach(d=>{d.a+=d.sp*16;const x=cxb+Math.cos(d.a)*d.r*W*.62,y=cyb+Math.sin(d.a)*d.r*H*.62+H*.1,tw=.5+.5*Math.sin(now/700+d.ph),al=(.25+.55*tw)*fadeIn;
-  if(y<0||y>H)return;const gg=sx.createRadialGradient(x,y,0,x,y,d.sz*2.4);gg.addColorStop(0,`hsla(${d.h},100%,75%,${al})`);gg.addColorStop(1,`hsla(${d.h},100%,60%,0)`);sx.fillStyle=gg;sx.beginPath();sx.arc(x,y,d.sz*2.4,0,6.2832);sx.fill()});
+  if(y<0||y>H)return;const gg=sx.createRadialGradient(x,y,0,x,y,d.sz*2.4);gg.addColorStop(0,`hsla(${d.h},100%,62%,${al*.8})`);gg.addColorStop(1,`hsla(${d.h},100%,62%,0)`);sx.fillStyle=gg;sx.beginPath();sx.arc(x,y,d.sz*2.4,0,6.2832);sx.fill()});
  sx.globalCompositeOperation="source-over";
  /* 미러볼 */
  sx.globalAlpha=fadeIn;sx.strokeStyle="rgba(220,230,230,.6)";sx.lineWidth=2;sx.beginPath();sx.moveTo(cxb,0);sx.lineTo(cxb,cyb-R);sx.stroke();
@@ -958,7 +958,7 @@ const stage=(t,now)=>{
   const p=(la,lo)=>[cxb+R*Math.cos(la)*Math.sin(lo),cyb+R*Math.sin(la)];
   const A=p(la0,lo0),B=p(la0,lo1),C=p(la1,lo1),D=p(la1,lo0),sp=.5+.5*Math.sin(now/520+f.ph+f.b),li=22+sp*48+Math.cos((lo0+lo1)/2)*10;
   sx.fillStyle=`hsla(${f.h},${sp>.8?90:30}%,${li}%,.95)`;sx.beginPath();sx.moveTo(A[0],A[1]);sx.lineTo(B[0],B[1]);sx.lineTo(C[0],C[1]);sx.lineTo(D[0],D[1]);sx.closePath();sx.fill();sx.strokeStyle="rgba(20,30,32,.55)";sx.lineWidth=.7;sx.stroke()});
- const rim=sx.createRadialGradient(cxb,cyb,R*.85,cxb,cyb,R*2.4);rim.addColorStop(0,"rgba(255,255,255,.35)");rim.addColorStop(1,"rgba(255,255,255,0)");sx.globalCompositeOperation="lighter";sx.fillStyle=rim;sx.beginPath();sx.arc(cxb,cyb,R*2.4,0,6.2832);sx.fill();sx.globalCompositeOperation="source-over";sx.globalAlpha=1;
+ const rim=sx.createRadialGradient(cxb,cyb,R*.85,cxb,cyb,R*2.4);rim.addColorStop(0,"rgba(120,150,150,.18)");rim.addColorStop(1,"rgba(255,255,255,0)");sx.fillStyle=rim;sx.beginPath();sx.arc(cxb,cyb,R*2.4,0,6.2832);sx.fill();sx.globalCompositeOperation="source-over";sx.globalAlpha=1;
 };
 function gr2(c,x,y,r,rgb,a){const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${rgb},${a})`);q.addColorStop(1,`rgba(${rgb},0)`);return q}
 let sGt=0,sKy=0,sKd=0;
@@ -975,8 +975,8 @@ const frame=now=>{
    const px=W/2+q.x/q.z*W*.09,py=H/2+q.y/q.z*H*.09,fs=Math.min(260,11/q.z);
    const al=Math.min(1,(1-q.z)*2.4)*Math.min(1,q.z/.1)*wordsA;if(al<=.01)return;
    cx.font=`400 ${fs}px "Chewy","Jalnan2","Sur",system-ui,sans-serif`;
-   cx.fillStyle=q.h<.15?`rgba(255,210,74,${al})`:q.h<.3?`rgba(255,156,205,${al})`:q.h<.45?`rgba(168,212,255,${al})`:`rgba(255,255,255,${al})`;
-   cx.shadowColor=`rgba(255,236,190,${al*.8})`;cx.shadowBlur=fs>40?24:8;cx.fillText(q.w,px,py)});
+   cx.fillStyle=q.h<.15?`rgba(255,190,30,${al})`:q.h<.3?`rgba(255,10,138,${al})`:q.h<.45?`rgba(79,143,240,${al})`:`rgba(14,109,98,${al})`;
+   cx.shadowColor=`rgba(80,90,90,${al*.25})`;cx.shadowBlur=fs>40?10:3;cx.fillText(q.w,px,py)});
   cx.shadowBlur=0}
  stage(t,since);
  /* 밴드부·아이들 등장 */
