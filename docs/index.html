@@ -942,8 +942,8 @@ const stage=(t,now)=>{
   const px=ox+Math.cos(ang)*L*.88,py=H*.86,pr=gr2(sx,px,py,W*.1,b[0],.22*fadeIn*boost);sx.fillStyle=pr;sx.beginPath();sx.ellipse(px,py,W*.1,H*.035,0,0,6.2832);sx.fill()});
  sx.globalCompositeOperation="source-over";
  /* 바닥(무대) */
- const fl=sx.createRadialGradient(W/2,H*.86,0,W/2,H*.86,W*.5);fl.addColorStop(0,"rgba(43,179,163,.38)");fl.addColorStop(.6,"rgba(43,179,163,.18)");fl.addColorStop(1,"rgba(0,0,0,0)");
- sx.globalAlpha=fadeIn;sx.fillStyle=fl;sx.beginPath();sx.ellipse(W/2,H*.86,W*.5,H*.1,0,0,6.2832);sx.fill();sx.globalAlpha=1;
+ const fl=sx.createRadialGradient(W/2,H*.86,0,W/2,H*.86,W*.5);fl.addColorStop(0,"rgba(255,255,255,1)");fl.addColorStop(.7,"rgba(255,255,255,.96)");fl.addColorStop(1,"rgba(0,0,0,0)");
+ sx.globalAlpha=fadeIn;sx.fillStyle=fl;sx.beginPath();sx.ellipse(W/2,H*.86,W*.5,H*.1,0,0,6.2832);sx.fill();sx.strokeStyle="rgba(14,109,98,.10)";sx.lineWidth=2;sx.stroke();sx.globalAlpha=1;
  /* 반사 빛 점 */
  sx.globalCompositeOperation="source-over";
  DOTS.forEach(d=>{d.a+=d.sp*16;const x=cxb+Math.cos(d.a)*d.r*W*.62,y=cyb+Math.sin(d.a)*d.r*H*.62+H*.1,tw=.5+.5*Math.sin(now/700+d.ph),al=(.25+.55*tw)*fadeIn;
