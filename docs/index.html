@@ -990,7 +990,7 @@ const ease=t=>t*t*(3-2*t),clamp=x=>Math.max(0,Math.min(1,x));
 /* 가사가 끝나는 시점(ms) — 이 값만 바꾸면 다음 화면으로 넘어가는 때가 바뀜 */
 const END=window.INTRO_END_MS||31060;
 /* 로고 화면 길이(ms) = 소닉로고송 길이 */
-const LOGO_MS=7300;
+const LOGO_MS=7300,LOGO_VOL=1/3; /* LOGO_VOL: 로고송 음량(1=원래) */
 const T={guitar:1200,keys:2600,kids:13000,fly:END-2000,flyEnd:END-1100,logo:END-1500,logoEnd:END-1500+LOGO_MS,final:END-1500+LOGO_MS};
 const flash=document.createElement("div");flash.style.cssText="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4";iv.appendChild(flash);
 const g=id=>$("#"+id);const gt=g("chGuitar"),ky=g("chKeys"),kk=g("chKid"),ke=g("chKid2");
@@ -1087,7 +1087,7 @@ const stage=(t,now)=>{
 function gr2(c,x,y,r,rgb,a){const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${rgb},${a})`);q.addColorStop(1,`rgba(${rgb},0)`);return q}
 let sGt=0,sKy=0,sKd=0,spoke=0;
 /* 로고 화면: 에이치알에듀앤텍 소닉로고송(sw/logo_song.m4a). 건너뛰면 바로 멈춤 */
-const speakLogo=()=>{try{if(ac&&logoBuf&&ac.state==="running"){logoSrc=ac.createBufferSource();logoSrc.buffer=logoBuf;logoSrc.connect(ac.destination);logoSrc.start(0);return}const a=new Audio(LOGOURI);a.volume=1;logoEl=a;a.play().catch(()=>{})}catch(e){}};
+const speakLogo=()=>{try{if(ac&&logoBuf&&ac.state==="running"){logoSrc=ac.createBufferSource();logoSrc.buffer=logoBuf;const lg=ac.createGain();lg.gain.value=LOGO_VOL;logoSrc.connect(lg);lg.connect(ac.destination);logoSrc.start(0);return}const a=new Audio(LOGOURI);a.volume=LOGO_VOL;logoEl=a;a.play().catch(()=>{})}catch(e){}};
 const frame=now=>{
  if(done)return;
  const dt=Math.min(.05,(now-last)/1000);last=now;
