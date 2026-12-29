@@ -628,7 +628,7 @@ const TR={theme:{uri:"data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAACAE00QSBpc29taXNv
 const vol=()=>G.vol===undefined?.7:G.vol,on=()=>G.bgm!==0;
 /* 인트로·시작 화면·로그인: 주제곡(잔잔) / 로그인 후: 신나는 곡 */
 const want=()=>(document.getElementById("intro")||document.body.classList.contains("in-login"))?"theme":"up";
-const level=()=>(!on()||window.BGDUCK)?0:(want()==="theme"?.1:vol()*.3);
+const level=()=>(!on()||window.BGDUCK)?0:(want()==="theme"?(document.querySelector("#intro:not(.out)")?.35:.1):vol()*.3);
 function paint(){const m=$("#musicBtn");m.setAttribute("aria-pressed",String(on()));m.querySelector(".ic").textContent=on()?"🎵":"🔇";$("#volBtn").textContent=vol()===0?"🔇":"🔊"}
 function apply(){if(gain&&ac)gain.gain.setTargetAtTime(level(),ac.currentTime,.1);paint();if(ac&&gain&&on()&&TR[want()].src===null)start()}
 async function start(){if(!on())return;const k=want(),T=TR[k];if(T.src)return;try{
@@ -1121,7 +1121,7 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches)finish();else raf=requ
 $("#introSkip").onclick=finish;
 $("#introGo").onclick=()=>{try{SFX.fan()}catch(e){}try{window.bgStart&&window.bgStart()}catch(e){}
  if(ac){fadeTo(0,400);const a0=ac,s0=src;setTimeout(()=>{try{s0&&s0.stop();a0.close()}catch(e){}},450);ac=null;musicOn=false}
- iv.classList.add("out");setTimeout(()=>iv.remove(),500)};
+ iv.classList.add("out");try{window.bgApply&&window.bgApply()}catch(e){}setTimeout(()=>iv.remove(),500)};
 })();
 
 
