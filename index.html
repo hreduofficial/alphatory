@@ -1170,16 +1170,7 @@ function sheetNotice(){return new Promise((ok,no)=>{const cb="__nt"+Date.now(),s
  sc.onerror=()=>{end();no()};sc.src="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?headers=1&tqx=out:json;responseHandler:"+cb+"&t="+Date.now();document.head.appendChild(sc)})}
 q("#ntBtn").onclick=()=>{const o=pop("📢 공지사항",[{b:"불러오는 중…"}]),box=o.querySelector(".hbody");
  sheetNotice().then(l=>fill(box,l.length?l:[{b:"아직 등록된 공지사항이 없어요."}]),()=>fill(box,[{b:"공지사항을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."}]))};
-/* CLASS ONLY: 선생님 코드 확인 후 수업 화면. 코드는 원문 대신 SHA-256 값만 둠(바꾸려면 새 코드의 SHA-256으로 교체) */
-const TCODE="f73a7bf9978440399e2ad1e0d7d86308bf7d8f11aba9887fd0b809a1a3f88acb";
-const sha=async t=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,"0")).join("");
-q("#coBtn").onclick=()=>{const o=pop("🔒 CLASS ONLY",[]),box=o.querySelector(".hbody");removeEventListener("keydown",key,true);
- box.innerHTML='<form class="tform" autocomplete="off"><p>수업용 페이지예요. 선생님 코드를 넣어 주세요.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="선생님 코드" placeholder="선생님 코드"><button type="submit">들어가기</button><p class="terr" role="alert"></p></form>';
- const f=box.querySelector("form"),i=f.querySelector("input"),er=f.querySelector(".terr");o.querySelector(".hok").textContent="닫기";
- o.onkeydown=e=>{if(e.key==="Escape")close();e.stopPropagation()};i.focus();
- f.onsubmit=async e=>{e.preventDefault();if(await sha(i.value.trim())!==TCODE){er.textContent="코드가 달라요. 다시 확인해 주세요.";i.value="";i.focus();return}
-  box.innerHTML='<p>어느 수업을 열까요?</p><div class="tsel"><button type="button" data-m="k">🐣 유치부</button><button type="button" data-m="e">🎒 초등부</button></div>';
-  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{close();begin(b.dataset.m,{name:"선생님",cls:"수업",pin:""})})}};
+q("#coBtn").onclick=()=>window.CLASSGATE();
 /* 다운로드(모사팝과 같은 방식): 앱 스토어 없이 바탕화면·홈 화면에 설치 */
 const btns=[q("#appBtn"),q("#introApp")].filter(Boolean),hide=()=>btns.forEach(b=>b.hidden=true),
  ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),android=/Android/.test(ua),
@@ -1198,7 +1189,232 @@ function install(){const p=window.__a2hs;
  help("알파토리 앱 깔기",[android?"크롬 오른쪽 위 ⋮ 메뉴를 눌러요":"브라우저 메뉴(⋮ 또는 …)를 눌러요","'앱 설치' 또는 '홈 화면에 추가'를 눌러요","'설치'를 누르면 바탕화면에 아이콘이 생겨요"],"이미 깔았다면 바탕화면의 알파토리 아이콘을 눌러 주세요.")}
 btns.forEach(b=>b.onclick=()=>{try{SFX.pop()}catch(e){}install()});
 })();
-</script><script>(function(){
+</script><!--HUB--><style>/* 게임 허브 */
+body[class*="mode-"] .wrap{max-width:none}
+.hubg{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px}
+.hubg h3{grid-column:1/-1;margin:6px 0 0;font-family:var(--fd);font-size:24px;color:#0e6d62}
+.hubg .hact{position:relative;min-height:128px;padding:12px 6px!important;font-size:27px!important;word-break:keep-all;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hubg .hact span{font-size:58px!important;line-height:1.15}
+.hubg .hact small{font-size:15px}
+.hubg .hact.lock{filter:saturate(.75) brightness(.86)}
+.hubg.cls .cact{min-height:180px;font-size:32px!important}.hubg.cls .cact span{font-size:76px!important}
+#v-home .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));width:100%}
+#v-home .roadmap button{font-size:26px;padding:14px 8px}#v-home .roadmap small{font-size:17px}
+#v-home .seg button{font-size:19px;padding:10px 20px}
+#v-home .hero .haru img{width:min(150px,45%)!important}
+body[class*="mode-"] .tabs .tab{font-size:20px;padding:11px 26px}
+@media(max-width:760px){.hubg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px}.hubg .hact{min-height:104px;font-size:18px!important}.hubg .hact span{font-size:40px!important}.hubg .hact small{font-size:12px}.hubg.cls .cact{min-height:120px;font-size:19px!important}.hubg.cls .cact span{font-size:46px!important}#v-home .roadmap button{font-size:19px}body[class*="mode-"] .tabs .tab{font-size:15px;padding:8px 12px}}
+.tclass #lvl,.tclass .tab[data-v="stickers"],.tclass #sk{display:none!important}
+.coinmsg{font-weight:800;color:#b07800}
+.badge.buy{cursor:pointer}.badge em{font-style:normal;font-size:.85em}.stk .price{display:block;font-style:normal;font-size:14px;font-weight:800;color:#b07800}
+.tform select{box-sizing:border-box;width:100%;margin:6px 0;padding:11px;border-radius:999px;font-size:20px;border:3px solid #0e6d62;text-align:center}
+.qwrap.hg .prompt{flex:1;padding:0;font-size:22px}.qwrap.hg #quit{padding:4px 12px}.qwrap.hg.wide{max-width:820px}
+.memg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mcard{aspect-ratio:1;border:0;border-radius:20px;background:#0e6d62;cursor:pointer;font-family:var(--fd);font-size:clamp(40px,9vw,76px);color:#fff}
+.mcard span{visibility:hidden}.mcard::after{content:"★";color:#ffcd4a}.mcard.up{background:var(--c)}.mcard.up span{visibility:visible}.mcard.up::after{content:none}.mcard.ok{opacity:.55}
+.moleg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:520px;margin:0 auto}
+.hole{aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,#6b4226 0 55%,#8bc34a 57%);cursor:pointer;overflow:hidden}
+.hole span{display:flex;align-items:center;justify-content:center;width:72%;height:72%;margin:14% auto;border-radius:50% 50% 42% 42%;background:#c98d55;color:#fff;font-family:var(--fd);font-size:clamp(36px,9vw,66px);transform:translateY(130%);transition:transform .18s}
+.hole.on span{transform:none}.hole.bad span{background:#f0524e}
+.ordslots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 18px}.ordslots i{width:58px;height:66px;border-radius:14px;border:3px dashed #0e6d62;font:normal 38px/66px var(--fd);text-align:center;color:#0e6d62}
+.ordg{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.obub{width:112px;height:112px;border:0;border-radius:50%;color:#fff;font-family:var(--fd);font-size:58px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.obub.shake{animation:hshake .4s}@keyframes hshake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.trbox{max-width:440px;margin:0 auto;border:5px solid #0e6d62;border-radius:26px;background:#fff}.trbox canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.trbar{max-width:440px;height:16px;margin:10px auto;border-radius:99px;background:#e3eeec;overflow:hidden}.trbar i{display:block;height:100%;width:0;background:#ffcd4a}
+.trbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.sea{position:relative;height:470px;border-radius:26px;overflow:hidden;background:linear-gradient(#bfeaff,#2f9fe8)}
+.fpic{position:absolute;left:50%;top:12px;transform:translateX(-50%);border:5px solid #fff;border-radius:22px;background:#fff;padding:0;cursor:pointer}.fpic img{display:block;width:150px;height:150px;object-fit:contain}
+.fish{position:absolute;left:0;border:0;background:none;cursor:pointer;animation:swim linear infinite alternate;display:flex;align-items:center;gap:2px;padding:0}
+.fish span{font-size:60px;transform:scaleX(-1)}.fish b{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;border:4px solid #fff;color:#fff;font-family:var(--fd);font-size:36px}
+@keyframes swim{from{left:2%}to{left:calc(98% - 130px)}}.fish.got{animation-play-state:paused;transform:scale(1.4);transition:transform .3s}.fish.miss{opacity:.35}
+.bcall{display:flex;gap:16px;justify-content:center;align-items:center;margin-bottom:12px}.bcall .btn{font-size:22px}.bcur{min-width:96px;height:96px;border:0;border-radius:24px;background:#999;color:#fff;font-family:var(--fd);font-size:52px}
+.bingo{display:grid;gap:10px;max-width:520px;margin:0 auto}.bingo button{aspect-ratio:1;border:3px solid #0e6d62;border-radius:18px;background:#fff;font-family:var(--fd);font-size:clamp(28px,7vw,50px);color:#0e6d62;cursor:pointer}.bingo button.on{background:#ff0a8a;border-color:#ff0a8a;color:#fff}
+.teamsc{display:flex;gap:12px}.teamsc div{flex:1;text-align:center;border-radius:18px;padding:8px;color:#fff;font-family:var(--fd);font-size:24px}.teamsc b{font-size:40px;display:block}.t1{background:#0e6d62!important;color:#fff!important}.t2{background:#ff0a8a!important;color:#fff!important}
+.teamq,.bell{text-align:center}.teamq img,.bell img{width:230px;height:230px;object-fit:contain}.teamq #ta,.bans{font-family:var(--fd);font-size:46px;min-height:62px;color:#0e6d62}
+.teamb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.teamb .btn{font-size:20px}
+.btime{font-family:var(--fd);font-size:48px;color:#ff0a8a}
+.rlt{text-align:center}.rface{width:260px;height:260px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#999;color:#fff;font-family:var(--fd);font-size:120px;border:10px solid #ffcd4a}
+.rlt>.btn{font-size:24px}.rwords{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}.rwords button{border:3px solid #0e6d62;border-radius:18px;background:#fff;padding:8px;cursor:pointer;font-size:22px}.rwords img{display:block;width:120px;height:120px;object-fit:contain}
+.slot[data-h]:empty::before{content:attr(data-h);opacity:.28}
+@media(max-width:600px){.memg{gap:7px}.obub{width:82px;height:82px;font-size:42px}.sea{height:420px}.fish span{font-size:38px}.fish b{width:52px;height:52px;font-size:28px}@keyframes swim{from{left:1%}to{left:calc(99% - 92px)}}}
+</style><script>/* ===== 게임 허브: 큰 버튼 15게임(자유 10 + 수업용 5) · 코인/배지/스티커 상점 · CLASS ONLY(선생님 코드 → 반 계정) =====
+   app.js·cloud.js·games.js 뒤에 붙는 스크립트. 수정 후 template2.html의 HUB 표시 구간과 index.html에 같이 반영 */
+(function(){
+/* 선생님 코드는 원문 대신 SHA-256 값만 둠(바꾸려면 새 코드의 SHA-256으로 교체) */
+const TCODE="f73a7bf9978440399e2ad1e0d7d86308bf7d8f11aba9887fd0b809a1a3f88acb";
+/* 구글시트 '알파토리 반 계정': 반 | 비밀번호 | 구분(유치부/초등부) | 숨김. 학생 개인정보는 넣지 않음 */
+const CSHEET="1O8fIT8EXf_CDjafolFXy9Gvu5K7LDLhAiJQpZ4sOSNc";
+const kid=()=>TONE==="k",teach=()=>!!(U&&U.teach);
+const act=n=>{if(window.CLOUD)CLOUD.act=n};
+
+/* ---------- 타이머: 화면을 나가면 모두 멈춤 ---------- */
+let GEN=0;
+const _stop=stopAll;stopAll=function(){GEN++;return _stop.apply(this,arguments)};
+const later=(fn,ms)=>{const g=GEN;return setTimeout(()=>{if(g===GEN)fn()},ms)};
+const every=(fn,ms)=>{const g=GEN,t=setInterval(()=>{if(g!==GEN)return clearInterval(t);fn(t)},ms);return t};
+
+/* ---------- 코인 ---------- */
+function coin(n){if(!U||teach())return;S.coins=(S.coins||0)+n;save();head()}
+const _head=head;head=function(){_head.apply(this,arguments);const s=$("#lvl .stats");if(s&&!teach())s.insertAdjacentHTML("beforeend",`<span class="pill coinp"><small>COIN</small>🪙${S.coins||0}</span>`)};
+const _bump=bump;bump=function(L,ok){if(ok)coin(1);return _bump.apply(this,arguments)};
+const _fin=finish;finish=function(o){const gain=teach()?0:3+Math.min(20,o.good||0);const r=_fin.apply(this,arguments);
+ if(gain){coin(gain);const p=$("#v-play .res");if(p)p.querySelector("h2").insertAdjacentHTML("afterend",`<p class="coinmsg">🪙 코인 +${gain}</p>`)}return r};
+const _begin=begin;begin=function(m,u){document.documentElement.classList.toggle("tclass",!!u.teach);const r=_begin.apply(this,arguments);if(u.teach)$("#who").textContent="🏫 "+u.name+" 수업";head();return r};
+$("#outB").addEventListener("click",()=>document.documentElement.classList.remove("tclass"));
+
+/* ---------- 새 게임 공통 ---------- */
+function shell(title,wide){view("play");const box=$("#v-play");
+ box.innerHTML=`<div class="qwrap hg${wide?" wide":""}"><div class="qhead"><button class="btn" id="quit">그만</button><span class="prompt" id="gp">${title}</span><b id="gi"></b></div><div id="gb"></div></div>`;
+ $("#quit").onclick=()=>view("home");return $("#gb")}
+const info=t=>{const e=$("#gi");if(e)e.textContent=t},ask=t=>{const e=$("#gp");if(e)e.textContent=t};
+function hit(st,L,ok){if(bump(L,ok))st.stk.push(L);if(ok){st.good++;st.combo++;st.maxc=Math.max(st.maxc,st.combo);st.pts+=addPts(10)}else{st.combo=0;st.wr.push(L)}st.total++;save();head();ok?SFX.ok():SFX.no()}
+const stat=()=>({good:0,total:0,pts:0,combo:0,maxc:0,wr:[],stk:[],t0:Date.now()});
+function done(st,title,again){finish({title,good:st.good,total:st.total,pts:st.pts,maxc:st.maxc,wr:st.wr,stk:st.stk,sec:Math.round((Date.now()-st.t0)/1000),again})}
+const pics=ls=>{const r=[];ls.forEach(L=>DATA[L].words.forEach(w=>{if(w.w[0].toUpperCase()===L)r.push({L,...w})}));return r};
+const img=w=>DATA.img[w.L+"_"+w.w];
+
+/* ---------- 짝 맞추기 ---------- */
+function gMemory(){act("짝맞추기");const box=shell(kid()?"대문자와 소문자 짝을 찾아요!":"짝꿍 카드를 모두 찾아요!",true),st=stat();
+ const ls=shuf(lsOf()).slice(0,kid()?4:Math.min(8,lsOf().length)),cards=shuf(ls.flatMap(L=>[{L,t:L},{L,t:L.toLowerCase()}]));let open=[],found=0,lock=false;
+ box.innerHTML=`<div class="memg">${cards.map((c,i)=>`<button class="mcard" data-i="${i}" style="--c:${COL(c.L)}"><span>${c.t}</span></button>`).join("")}</div>`;
+ box.querySelectorAll(".mcard").forEach(b=>b.onclick=()=>{if(lock||b.classList.contains("up"))return;b.classList.add("up");SFX.pop();open.push(b);if(open.length<2)return;lock=true;
+  const[a,c]=open.map(x=>cards[+x.dataset.i]);
+  if(a.L===c.L){open.forEach(x=>x.classList.add("ok"));open=[];lock=false;found++;hit(st,a.L,true);sayLetter(a.L);info(found+"/"+ls.length);if(found===ls.length)later(()=>done(st,"짝을 모두 찾았어요!",gMemory),900)}
+  else{st.combo=0;later(()=>{open.forEach(x=>x.classList.remove("up"));open=[];lock=false},900)}});info("0/"+ls.length)}
+
+/* ---------- 두더지 잡기 ---------- */
+function gMole(){act("두더지");const box=shell("",false),st=stat(),k=kid(),ls=lsOf(),N=k?6:12;let r=0,tgt,busy=false;
+ box.innerHTML=`<div class="moleg">${Array(9).fill('<button class="hole"><span></span></button>').join("")}</div>`;const hs=[...box.querySelectorAll(".hole")];
+ function pop(){const others=shuf(ABC.split("").filter(x=>x!==tgt)).slice(0,k?1:3),spots=shuf(hs.map((_,i)=>i)).slice(0,others.length+1);
+  hs.forEach(h=>{h.classList.remove("on","bad");h.dataset.l=""});[tgt,...others].forEach((L,j)=>{const h=hs[spots[j]];h.dataset.l=L;h.firstChild.textContent=!k&&Math.random()<.5?L.toLowerCase():L;h.classList.add("on")})}
+ function next(){if(r>=N)return done(st,"두더지를 다 잡았어요!",gMole);r++;tgt=rnd(ls);busy=false;ask("🔊 들리는 글자를 잡아요!");info(r+"/"+N);sayLetter(tgt);pop()}
+ hs.forEach(h=>h.onclick=()=>{if(busy||!h.classList.contains("on"))return;if(h.dataset.l===tgt){busy=true;hit(st,tgt,true);hs.forEach(x=>x!==h&&x.classList.remove("on"));later(next,800)}else{h.classList.add("bad");hit(st,tgt,false)}});
+ $("#gp").onclick=()=>sayLetter(tgt);every(()=>{if(!busy)pop()},k?3200:1700);next()}
+
+/* ---------- ABC 순서 ---------- */
+function gOrder(){act("ABC순서");const box=shell("ABC 순서대로 눌러요!",true),st=stat(),len=kid()?5:10,i0=ABC.indexOf(lsOf()[0]),from=Math.max(0,Math.min(i0,26-len)),seq=ABC.slice(from,from+len).split("");let pos=0;
+ box.innerHTML=`<div class="ordslots">${seq.map((L,i)=>`<i>${i===0?L:""}</i>`).join("")}</div><div class="ordg">${shuf(seq.slice(1)).map(L=>`<button class="obub" data-l="${L}" style="background:${COL(L)}">${L}</button>`).join("")}</div>`;
+ const sl=box.querySelectorAll(".ordslots i");pos=1;sayLetter(seq[0]);info("1/"+len);
+ box.querySelectorAll(".obub").forEach(b=>b.onclick=()=>{const L=b.dataset.l;if(L===seq[pos]){sl[pos].textContent=L;b.style.visibility="hidden";pos++;hit(st,L,true);sayLetter(L);info(pos+"/"+len);if(pos===len)later(()=>done(st,seq[0]+"부터 "+seq[len-1]+"까지 완성!",gOrder),900)}else{b.classList.add("shake");later(()=>b.classList.remove("shake"),400);hit(st,seq[pos],false)}})}
+
+/* ---------- 글자 따라쓰기 (유치부: 대문자, 굵은 붓, 낮은 기준) ---------- */
+function gTrace(){act("따라쓰기");const box=shell("",false),st=stat(),k=kid();
+ let list=shuf(lsOf()).slice(0,k?3:4);list=k?list:list.flatMap(L=>[L,L.toLowerCase()]).slice(0,6);let n=0;
+ const W=440,H=440,BR=k?54:32,NEED=k?.5:.72;
+ function one(){const t=list[n],L=t.toUpperCase();ask(t+" 글자를 따라 써요!");info((n+1)+"/"+list.length);sayLetter(L);
+  box.innerHTML=`<div class="trbox"><canvas id="trc" width="${W}" height="${H}"></canvas></div><div class="trbar"><i id="tri"></i></div><div class="trbtns"><button class="btn" id="trr">↺ 다시 쓰기</button><button class="btn" id="trs">건너뛰기 ▶</button></div>`;
+  const c=$("#trc"),g=c.getContext("2d"),m=document.createElement("canvas");m.width=W;m.height=H;const mg=m.getContext("2d"),pen=document.createElement("canvas");pen.width=W;pen.height=H;const pg=pen.getContext("2d");
+  const font='330px "Jalnan2","Sur",system-ui,sans-serif';let pts=[],tot=0,last=null,over=false;
+  function glyph(x,col){x.font=font;x.textAlign="center";x.textBaseline="middle";x.fillStyle=col;x.fillText(t,W/2,H/2+14)}
+  glyph(mg,"#000");const d=mg.getImageData(0,0,W,H).data;for(let y=0;y<H;y+=6)for(let x=0;x<W;x+=6)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);tot=pts.length;
+  function draw(){g.clearRect(0,0,W,H);glyph(g,"#dcefeb");g.drawImage(pen,0,0)}draw();
+  function paint(e){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+   pg.strokeStyle=COL(L);pg.lineWidth=BR;pg.lineCap="round";pg.lineJoin="round";pg.beginPath();pg.moveTo(last?last[0]:x,last?last[1]:y);pg.lineTo(x+.1,y);pg.stroke();last=[x,y];draw()}
+  function check(){last=null;if(over)return;const p=pg.getImageData(0,0,W,H).data;let cov=0,ink=0,out=0;pts.forEach(q=>{if(p[(q[1]*W+q[0])*4+3]>60)cov++});
+   for(let y=0;y<H;y+=6)for(let x=0;x<W;x+=6)if(p[(y*W+x)*4+3]>60){ink++;if(!(d[(y*W+x)*4+3]>128))out++}
+   const rate=cov/Math.max(1,tot);$("#tri").style.width=Math.min(100,rate/NEED*100)+"%";
+   if(rate>=NEED){if(ink&&out/ink>(k?.75:.55)){toast("글자 밖으로 많이 나갔어요. 다시 써 봐요!");reset();return}over=true;hit(st,L,true);say(L);later(nx,1100)}}
+  function reset(){pg.clearRect(0,0,W,H);draw();$("#tri").style.width="0"}
+  function nx(){n++;n<list.length?one():done(st,"글자를 예쁘게 썼어요!",gTrace)}
+  c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}last=null;paint(e);c.onpointermove=paint};
+  c.onpointerup=c.onpointercancel=()=>{c.onpointermove=null;check()};$("#trr").onclick=reset;$("#trs").onclick=()=>{over=true;nx()}}
+ one()}
+
+/* ---------- 그림 낚시 ---------- */
+function gFish(){act("그림낚시");const box=shell("그림의 첫 글자 물고기를 잡아요!",true),st=stat(),words=shuf(pics(lsOf())).slice(0,kid()?6:10);let i=0;
+ function one(){const w=words[i];info((i+1)+"/"+words.length);let busy=false;const ch=letterChoices(w.L,true,kid()?3:4);
+  box.innerHTML=`<div class="sea"><button class="fpic"><img src="${img(w)}" alt=""></button>${ch.map((c,j)=>{const L=c.toUpperCase();return`<button class="fish" data-l="${L}" style="top:${46+(j%2)*24}%;animation-delay:-${j*(kid()?3.1:1.9)}s;animation-duration:${(kid()?12:8)+j}s"><span>🐠</span><b style="background:${COL(L)}">${L}</b></button>`}).join("")}</div>`;
+  say(w.w,.75);box.querySelector(".fpic").onclick=()=>say(w.w,.75);
+  box.querySelectorAll(".fish").forEach(b=>b.onclick=()=>{if(busy)return;if(b.dataset.l===w.L){busy=true;b.classList.add("got");hit(st,w.L,true);say(w.w,.75);later(()=>{i++;i<words.length?one():done(st,"물고기를 잡았어요!",gFish)},1200)}else{b.classList.add("miss");hit(st,w.L,false)}})}
+ one()}
+
+/* ---------- 수업용: 알파벳 빙고 ---------- */
+function gBingo(){act("빙고");const n=kid()?3:4,box=shell("알파벳 빙고! 뽑힌 글자를 눌러요",false);const week=shuf(lsOf()),rest=shuf(ABC.split("").filter(x=>!week.includes(x))),cells=shuf(week.concat(rest).slice(0,n*n));let bag=shuf(cells),cur="",lines=0;
+ box.innerHTML=`<div class="bcall"><button class="btn primary" id="bd">🎲 글자 뽑기</button><button class="bcur" id="bc">?</button></div><div class="bingo" style="grid-template-columns:repeat(${n},1fr)">${cells.map(L=>`<button data-l="${L}">${L}${L.toLowerCase()}</button>`).join("")}</div>`;
+ const bs=[...box.querySelectorAll(".bingo button")];
+ $("#bd").onclick=()=>{if(!bag.length)return toast("모든 글자를 뽑았어요!");cur=bag.pop();$("#bc").textContent=cur+cur.toLowerCase();$("#bc").style.background=COL(cur);sayLetter(cur)};$("#bc").onclick=()=>cur&&sayLetter(cur);
+ bs.forEach((b,i)=>b.onclick=()=>{const L=b.dataset.l;if(!cur||bag.includes(L)){toast("아직 안 뽑힌 글자예요");return}b.classList.add("on");SFX.pop();
+  const on=j=>bs[j].classList.contains("on"),idx=[...Array(n).keys()],all=[...idx.map(r=>idx.map(c=>r*n+c)),...idx.map(c=>idx.map(r=>r*n+c)),idx.map(a=>a*n+a),idx.map(a=>a*n+n-1-a)],now=all.filter(l=>l.every(on)).length;
+  if(now>lines){lines=now;info("빙고 "+now+"줄");confetti(140);SFX.fan();say("Great job!")}})}
+
+/* ---------- 수업용: 팀 대결 ---------- */
+function gTeam(){act("팀대결");const box=shell("팀 대결! 먼저 맞힌 팀에 점수",true),words=shuf(pics(lsOf())).slice(0,10),sc=[0,0];let i=0;
+ function one(){const w=words[i];info((i+1)+"/"+words.length);let shown=false;
+  box.innerHTML=`<div class="teamsc"><div class="t1">청록팀 <b>${sc[0]}</b></div><div class="t2">핑크팀 <b>${sc[1]}</b></div></div><div class="teamq"><img src="${img(w)}" alt=""><div id="ta">?</div></div><div class="teamb"><button class="btn" id="tr">👀 정답 보기</button><button class="btn t1" id="p1">청록팀 +1</button><button class="btn t2" id="p2">핑크팀 +1</button><button class="btn" id="tn">넘기기 ▶</button></div>`;
+  const reveal=()=>{if(shown)return;shown=true;$("#ta").textContent=w.L+w.L.toLowerCase()+" · "+w.w;say(w.w,.75)};
+  const nx=()=>{i++;i<words.length?one():end()};
+  $("#tr").onclick=reveal;$("#tn").onclick=nx;[0,1].forEach(j=>$("#p"+(j+1)).onclick=()=>{reveal();sc[j]++;SFX.ok();box.querySelectorAll(".teamsc b")[j].textContent=sc[j];$("#p1").disabled=$("#p2").disabled=true;later(nx,1300)})}
+ function end(){box.innerHTML=`<div class="panel res"><div class="big" style="font-size:80px">🏆</div><h2>${sc[0]===sc[1]?"비겼어요!":(sc[0]>sc[1]?"청록팀":"핑크팀")+" 승리!"}</h2><p>청록팀 ${sc[0]} : ${sc[1]} 핑크팀</p><button class="btn primary" id="ag">한 판 더</button></div>`;confetti(160);SFX.fan();$("#ag").onclick=gTeam}
+ one()}
+
+/* ---------- 수업용: 글자 룰렛 ---------- */
+function gRoulette(){act("룰렛");const box=shell("룰렛을 돌려요!",false),ls=lsOf();let run=false;
+ box.innerHTML=`<div class="rlt"><div class="rface" id="rf">?</div><button class="btn primary" id="rs">🎡 돌리기</button><div class="rwords" id="rw"></div></div>`;
+ $("#rs").onclick=()=>{if(run)return;run=true;$("#rw").innerHTML="";const end=rnd(ls);let k=0;const N=18;
+  (function step(){const L=k<N?ls[k%ls.length]:end;$("#rf").textContent=L+L.toLowerCase();$("#rf").style.background=COL(L);SFX.tick();
+   if(k++<N)later(step,60+k*k);else{run=false;sayLetter(L);$("#rw").innerHTML=DATA[L].words.slice(0,3).map(w=>`<button data-w="${w.w}"><img src="${DATA.img[L+"_"+w.w]}" alt=""><b>${w.w}</b></button>`).join("");
+    $("#rw").querySelectorAll("button").forEach(b=>b.onclick=()=>say(b.dataset.w,.75))}})()}}
+
+/* ---------- 수업용: 골든벨 ---------- */
+function gBell(){act("골든벨");const box=shell("골든벨! 화이트보드에 답을 써요",false),k=kid(),words=shuf(pics(lsOf())).slice(0,10),SEC=k?15:10;let i=0;
+ function one(){const w=words[i];info((i+1)+"/"+words.length);let left=SEC,open=false;
+  box.innerHTML=`<div class="bell"><div class="btime" id="bt">${left}</div><img src="${img(w)}" alt=""><p>${k?"첫 글자는 무엇일까요?":"영어 단어를 써 보세요! ("+w.ko+")"}</p><div class="bans" id="ba">🔔</div><div class="trbtns"><button class="btn" id="bs">🔊 힌트</button><button class="btn primary" id="bo">정답 공개</button><button class="btn" id="bn">다음 ▶</button></div></div>`;
+  const reveal=()=>{if(open)return;open=true;$("#bt").textContent="🔔";$("#ba").textContent=k?w.L+w.L.toLowerCase()+" ("+w.w+")":w.w;SFX.fan();say(w.w,.75)};
+  $("#bs").onclick=()=>say(w.w,.75);$("#bo").onclick=reveal;$("#bn").onclick=()=>{i++;GEN++;if(i<words.length)one();else{box.innerHTML=`<div class="panel res"><div class="big" style="font-size:80px">🔔</div><h2>골든벨 끝! 모두 잘했어요</h2><button class="btn primary" id="ag">한 번 더</button></div>`;confetti(160);$("#ag").onclick=gBell}};
+  every(t=>{if(open)return clearInterval(t);left--;$("#bt").textContent=left;if(left<=0){clearInterval(t);reveal()}else SFX.tick()},1000)}
+ one()}
+
+/* ---------- 팝업 ---------- */
+function modal(title){const old=$(".hpop");if(old)old.remove();const o=document.createElement("div");o.className="hpop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",title);
+ o.innerHTML=`<div class="hbox"><h2></h2><div class="hbody"></div><button type="button" class="hok">닫기</button></div>`;o.querySelector("h2").textContent=title;
+ o.onclick=e=>{if(e.target===o||e.target.closest(".hok"))o.remove()};o.onkeydown=e=>{if(e.key==="Escape")o.remove();e.stopPropagation()};document.body.appendChild(o);return o}
+const sha=async t=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,"0")).join("");
+function askCode(then){const o=modal("🔒 수업용 코드를 입력하세요"),box=o.querySelector(".hbody");
+ box.innerHTML='<form class="tform" autocomplete="off"><p>선생님만 열 수 있어요.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="수업용 코드" placeholder="수업용 코드"><button type="submit">들어가기</button><p class="terr" role="alert"></p></form>';
+ const f=box.querySelector("form"),i=f.querySelector("input");i.focus();
+ f.onsubmit=async e=>{e.preventDefault();if(await sha(i.value.trim())!==TCODE){f.querySelector(".terr").textContent="코드가 달라요. 다시 확인해 주세요.";i.value="";i.focus();return}o.remove();then()}}
+function rows(id){return new Promise((ok,no)=>{let got=false;const cb="__cl"+Date.now(),sc=document.createElement("script"),end=()=>{clearTimeout(t);sc.remove();window[cb]=function(){}},t=setTimeout(()=>{end();no()},10000);
+ window[cb]=r=>{got=true;end();if(!r||r.status==="error")return no();ok(r.table.rows.map(x=>x.c.map(c=>c&&c.v!=null?String(c.f!=null?c.f:c.v).trim():"")))};
+ sc.onerror=()=>{end();no()};sc.onload=()=>{if(!got){end();no()}};sc.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?headers=1&tqx=out:json;responseHandler:"+cb+"&t="+Date.now();document.head.appendChild(sc)})}
+const enter=(cls,m)=>begin(m,{name:cls,cls,pin:"",teach:true});
+function classLogin(){const o=modal("🏫 반 로그인"),box=o.querySelector(".hbody");box.innerHTML="<p>반 목록을 불러오는 중…</p>";
+ const noClass=msg=>{box.innerHTML=`<p></p><div class="tsel"><button type="button" data-m="k">🐣 유치부로 바로 들어가기</button><button type="button" data-m="e">🎒 초등부로 바로 들어가기</button></div>`;box.querySelector("p").textContent=msg;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{o.remove();enter("수업",b.dataset.m)})};
+ rows(CSHEET).then(l=>{const cs=l.map(r=>({cls:r[0]||"",pin:r[1]||"",m:/초/.test(r[2]||"")?"e":"k",hide:r[3]||""})).filter(c=>c.cls&&c.pin&&!c.hide);
+  if(!cs.length)return noClass("시트에 등록된 반이 없어요.");
+  box.innerHTML='<form class="tform" autocomplete="off"><select aria-label="반"></select><input type="password" inputmode="numeric" maxlength="12" aria-label="반 비밀번호" placeholder="반 비밀번호"><button type="submit">수업 시작</button><p class="terr" role="alert"></p></form>';
+  const f=box.querySelector("form"),sel=f.querySelector("select"),i=f.querySelector("input");cs.forEach((c,j)=>sel.add(new Option(c.cls+(c.m==="e"?" (초등부)":" (유치부)"),j)));i.focus();
+  const norm=v=>/^\d{1,4}$/.test(v)?v.padStart(4,"0"):v;
+  f.onsubmit=e=>{e.preventDefault();const c=cs[+sel.value];if(norm(i.value.trim())!==norm(c.pin)){f.querySelector(".terr").textContent="반 비밀번호가 달라요.";i.value="";i.focus();return}o.remove();enter(c.cls,c.m)}},
+ ()=>noClass("반 계정 목록을 아직 읽을 수 없어요. 아래에서 바로 들어갈 수 있어요."))}
+window.CLASSGATE=()=>askCode(classLogin);
+
+/* ---------- 홈: 큰 게임 버튼 ---------- */
+const adv=()=>window.ADVOPEN&&ADVOPEN(S.advL||lsOf()[0]);
+const FREE=[["🔤","글자 만나기","#e8338b",()=>view("learn")],["🎯","퀴즈","#2bb3a3",()=>startQuiz()],["🎈","풍선 터뜨리기","#f6a623",()=>startBalloon()],["🫧","왁뿌볼 깨기","#a276d9",()=>startWax()],["⌨️","단어 만들기","#4f8ff0",()=>startSpell()],
+ ["✍️","글자 따라쓰기","#0e6d62",gTrace],["🃏","짝 맞추기","#f0524e",gMemory],["🐹","두더지 잡기","#c7772e",gMole],["🔡","ABC 순서","#5bae2e",gOrder],["🎣","그림 낚시","#2f9fe8",gFish]];
+const CLASS=[["🚀","알파토리 모험","#ff0a8a",adv],["🎱","알파벳 빙고","#0e6d62",gBingo],["⚔️","팀 대결","#7a4fd0",gTeam],["🎡","글자 룰렛","#d9480f",gRoulette],["🔔","골든벨","#b8860b",gBell]];
+const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);const a=$("#v-home .acts");if(!a)return;const t=teach();a.innerHTML="";a.className="acts hubg"+(t?" cls":"");
+ const tile=(x,cl,lock)=>{const b=document.createElement("button");b.className="act hact"+(cl?" cact":"")+(lock?" lock":"");b.style.background=x[2];b.innerHTML=`<span>${x[0]}</span>${x[1]}${cl?`<small>${lock?"🔒 수업용":"🏫 수업용"}</small>`:""}`;b.onclick=lock?()=>askCode(x[3]):x[3];a.appendChild(b)};
+ const head_=s=>a.insertAdjacentHTML("beforeend",`<h3>${s}</h3>`);
+ if(t){head_("🏫 수업 게임");CLASS.forEach(x=>tile(x,true,false));head_("복습 게임");FREE.forEach(x=>tile(x))}
+ else{head_("🎮 마음껏 하는 게임");FREE.forEach(x=>tile(x));head_("🔒 학원 수업 게임");CLASS.forEach(x=>tile(x,true,true))}
+ const p=$("#v-home .hero p.muted");if(p)p.textContent=t?"선생님과 함께하는 수업 전용 페이지예요.":"게임을 하면 별·코인·스티커를 모아요!"};
+
+/* 유치부 단어 만들기: 칸에 흐린 글자를 보여 줘서 더 쉽게 */
+new MutationObserver(()=>{if(!kid())return;const s=$("#v-play #slots"),t=$("#v-play #tiles");if(!s||!t||s.dataset.h)return;s.dataset.h=1;
+ const w=[...t.children].sort((a,b)=>a.dataset.i-b.dataset.i).map(b=>b.textContent);[...s.children].forEach((e,i)=>e.dataset.h=w[i]||"")}).observe($("#v-play"),{childList:true,subtree:true});
+
+/* ---------- 스티커·배지: 코인으로 잠긴 것 사기 ---------- */
+const _rs=renderStk;renderStk=function(){_rs.apply(this,arguments);const root=$("#v-stickers"),bd=root.querySelector(".badges");if(!bd||teach())return;S.bb=S.bb||{};
+ [["🎮 게임 10판",S.games>=10],["🏆 게임 50판",S.games>=50],["🪙 코인 100개",(S.coins||0)>=100]].forEach(([t,on])=>bd.insertAdjacentHTML("beforeend",`<span class="badge ${on?"on":""}">${t}</span>`));
+ function buy(price,name,ok){if((S.coins||0)<price)return toast("코인이 "+(price-(S.coins||0))+"개 더 필요해요!");const o=modal("🪙 코인 상점"),box=o.querySelector(".hbody");
+  box.innerHTML='<p></p><div class="tsel"><button type="button">살래요</button></div>';box.querySelector("p").textContent=name+"를 코인 "+price+"개로 살까요? (내 코인 "+(S.coins||0)+"개)";
+  box.querySelector("button").onclick=()=>{o.remove();if((S.coins||0)<price)return;S.coins-=price;ok();save();SFX.fan();confetti(100);renderStk();head()}}
+ bd.querySelectorAll(".badge").forEach(b=>{const t=b.textContent;if(S.bb[t])b.classList.add("on");else if(!b.classList.contains("on")){b.classList.add("buy");b.insertAdjacentHTML("beforeend",` <em>🪙50</em>`);b.onclick=()=>buy(50,"'"+t+"' 배지",()=>S.bb[t]=1)}});
+ root.querySelectorAll(".stk.lock").forEach(b=>{b.insertAdjacentHTML("beforeend",'<em class="price">🪙30</em>');b.onclick=()=>buy(30,b.dataset.l+" 스티커",()=>S.stk[b.dataset.l]=1)});
+ root.querySelector("h2").insertAdjacentHTML("afterend",`<p class="coinmsg">내 코인 🪙 ${S.coins||0} · 잠긴 스티커와 배지를 누르면 코인으로 살 수 있어요.</p>`)};
+})();
+</script><!--/HUB--><script>(function(){
  var root=document.documentElement,busy=false,pend=0;
  function setZ(z){root.style.setProperty("--z",z.toFixed(3))}
  function fit(){
