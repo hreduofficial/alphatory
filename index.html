@@ -366,6 +366,12 @@ body[class*="mode-"] .tabs{margin-bottom:8px}
 .hbox h2{margin:0;padding:12px 16px;background:#0e6d62;color:#fff;font-size:22px}
 .hbody{padding:8px 20px;overflow:auto;font-size:18px;line-height:1.7}
 .hbody h3{margin:12px 0 4px;font-size:20px}.hbody p{margin:6px 0 12px;white-space:pre-wrap}
+.hbody .hicon{display:block;width:84px;height:84px;margin:8px auto;border-radius:20px}.hbody ol{margin:8px 0;padding-left:22px}
+#intro #introApp{display:none;margin-top:12px;border:2px solid #0e6d62;border-radius:999px;background:#fff;color:#0e6d62;font-family:var(--fd);font-size:18px;padding:7px 22px;cursor:pointer}
+#intro.final #introApp{display:inline-block}#intro.final #introApp[hidden]{display:none}
+.tform input,.tform button,.tsel button{box-sizing:border-box;width:100%;margin:6px 0;padding:11px;border-radius:999px;font-size:20px;font-weight:800;text-align:center}
+.tform input{border:3px solid #0e6d62}.tform button,.tsel button{border:0;background:#0e6d62;color:#fff;cursor:pointer}.terr{color:#ff0a8a;font-weight:800;min-height:1.2em}
+@media (max-height:460px){#intro.final #introApp{position:absolute;right:12px;bottom:10px;margin:0}#intro #introGo{position:relative;top:-28px}}
 .hbox .hok{margin:8px 16px 16px;border:0;border-radius:999px;padding:10px;background:#ffcd4a;color:#0e6d62;font-weight:900;font-size:19px;cursor:pointer}
 </style></head><body><canvas id="cf"></canvas>
 <div id="intro" role="dialog" aria-label="ALPHATORY"><i class="sp" style="left:12%;top:18%"></i><i class="sp" style="left:80%;top:12%;animation-delay:.7s"></i><i class="sp" style="left:70%;top:46%;animation-delay:1.4s;width:20px;height:20px"></i><i class="sp" style="left:22%;top:62%;animation-delay:2s"></i><i class="sp" style="left:88%;top:70%;animation-delay:.3s"></i>
@@ -378,7 +384,7 @@ body[class*="mode-"] .tabs{margin-bottom:8px}
 <div class="in-tt"><h1 class="in-title"><span style="--i:1;color:#ffd24a">A</span><span style="--i:2;color:#fff">L</span><span style="--i:3;color:#ff9ccd">P</span><span style="--i:4;color:#a8d4ff">H</span><span style="--i:5;color:#ffd24a">A</span><span style="--i:6;color:#fff">T</span><span style="--i:7;color:#ff9ccd">O</span><span style="--i:8;color:#a8d4ff">R</span><span style="--i:9;color:#ffd24a">Y</span></h1>
 <div class="in-num">A to Z</div><i class="tw" style="left:-3%;top:8%;animation-delay:0s;--s:26px"></i><i class="tw" style="left:96%;top:4%;animation-delay:0.5s;--s:20px"></i><i class="tw" style="left:22%;top:-10%;animation-delay:1.1s;--s:16px"></i><i class="tw" style="left:70%;top:-8%;animation-delay:1.6s;--s:22px"></i><i class="tw" style="left:-6%;top:62%;animation-delay:0.9s;--s:18px"></i><i class="tw" style="left:101%;top:58%;animation-delay:0.3s;--s:28px"></i><i class="tw" style="left:34%;top:98%;animation-delay:1.3s;--s:18px"></i><i class="tw" style="left:82%;top:96%;animation-delay:0.7s;--s:16px"></i><i class="tw" style="left:52%;top:42%;animation-delay:1.9s;--s:14px"></i></div>
 <div class="in-sub">Learning the Alphabet Through Chants and Stories</div><div class="in-ko">HR Edu n Tech 알파벳 학습 프로그램</div>
-<button id="introGo" type="button">시작해요! ▶</button></div>
+<button id="introGo" type="button">시작해요! ▶</button><button id="introApp" type="button">📲 다운로드</button></div>
 <button class="in-skip" id="introSkip" type="button">건너뛰기 ›</button></div>
 
 <div class="wrap"><div class="sheet" id="app">
@@ -1155,15 +1161,42 @@ function pop(title,items){close();const o=document.createElement("div");o.classN
  o.innerHTML='<div class="hbox"><h2></h2><div class="hbody"></div><button type="button" class="hok">확인</button></div>';o.querySelector("h2").textContent=title;
  fill(o.querySelector(".hbody"),items);o.onclick=e=>{if(e.target===o||e.target.closest(".hok"))close()};document.body.appendChild(o);addEventListener("keydown",key,true);if(document.activeElement)document.activeElement.blur();return o}
 function fill(box,items){box.textContent="";items.forEach(n=>{if(n.t){const h=document.createElement("h3");h.textContent=n.t;box.appendChild(h)}if(n.b){const p=document.createElement("p");p.textContent=n.b;box.appendChild(p)}})}
-/* 공지사항: 사이트의 notice.json  [{"t":"제목","b":"내용"}] */
-q("#ntBtn").onclick=()=>{const o=pop("📢 공지사항",[{b:"불러오는 중…"}]);fetch("notice.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[]).then(l=>{l=(Array.isArray(l)?l:[]).filter(n=>n&&(n.t||n.b));fill(o.querySelector(".hbody"),l.length?l:[{b:"아직 등록된 공지사항이 없어요."}])})};
-q("#coBtn").onclick=()=>pop("🔒 CLASS ONLY",[{b:"수업 전용 공간이에요. 지금 준비하고 있어요!"}]);
-/* 다운로드: 바탕화면·홈 화면에 앱으로 설치 */
-const btn=q("#appBtn"),ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps/i.test(ua);
-if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)btn.hidden=true;
-addEventListener("appinstalled",()=>{window.__a2hs=null;btn.hidden=true});
-btn.onclick=()=>{const e=window.__a2hs;if(e){window.__a2hs=null;e.prompt();return}
- pop("📲 알파토리 다운로드",[{b:inApp?"지금은 앱 안의 브라우저라 설치할 수 없어요.\n크롬(아이폰은 사파리)에서 이 주소를 다시 열어 주세요.":ios?"1. 사파리의 공유 버튼(□↑)을 눌러요.\n2. '홈 화면에 추가'를 눌러요.":"1. 크롬이나 엣지의 메뉴(⋮ 또는 …)를 열어요.\n2. '앱 설치' 또는 '홈 화면에 추가'를 눌러요.\n이미 설치했다면 바탕화면의 알파토리 아이콘을 눌러 주세요."}])};
+/* 공지사항: 구글시트 '알파토리 공지사항' (1행 머리글: 제목 | 내용 | 숨김). 숨김 칸에 글자가 있으면 안 보임 */
+const SHEET="1P1h278xZtSOZxuBHwQDouRYaTswtKnm2ApWt_-3R_VM";
+function sheetNotice(){return new Promise((ok,no)=>{const cb="__nt"+Date.now(),sc=document.createElement("script");
+ const end=()=>{clearTimeout(t);sc.remove();window[cb]=function(){}},t=setTimeout(()=>{end();no()},10000);
+ window[cb]=r=>{end();if(!r||r.status==="error")return no();const v=c=>c&&c.v!=null?String(c.f!=null?c.f:c.v).trim():"";
+  ok(r.table.rows.map(x=>({t:v(x.c[0]),b:v(x.c[1]),hide:v(x.c[2])})).filter(n=>!n.hide&&(n.t||n.b)))};
+ sc.onerror=()=>{end();no()};sc.src="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?headers=1&tqx=out:json;responseHandler:"+cb+"&t="+Date.now();document.head.appendChild(sc)})}
+q("#ntBtn").onclick=()=>{const o=pop("📢 공지사항",[{b:"불러오는 중…"}]),box=o.querySelector(".hbody");
+ sheetNotice().then(l=>fill(box,l.length?l:[{b:"아직 등록된 공지사항이 없어요."}]),()=>fill(box,[{b:"공지사항을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."}]))};
+/* CLASS ONLY: 선생님 코드 확인 후 수업 화면. 코드는 원문 대신 SHA-256 값만 둠(바꾸려면 새 코드의 SHA-256으로 교체) */
+const TCODE="f73a7bf9978440399e2ad1e0d7d86308bf7d8f11aba9887fd0b809a1a3f88acb";
+const sha=async t=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,"0")).join("");
+q("#coBtn").onclick=()=>{const o=pop("🔒 CLASS ONLY",[]),box=o.querySelector(".hbody");removeEventListener("keydown",key,true);
+ box.innerHTML='<form class="tform" autocomplete="off"><p>수업용 페이지예요. 선생님 코드를 넣어 주세요.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="선생님 코드" placeholder="선생님 코드"><button type="submit">들어가기</button><p class="terr" role="alert"></p></form>';
+ const f=box.querySelector("form"),i=f.querySelector("input"),er=f.querySelector(".terr");o.querySelector(".hok").textContent="닫기";
+ o.onkeydown=e=>{if(e.key==="Escape")close();e.stopPropagation()};i.focus();
+ f.onsubmit=async e=>{e.preventDefault();if(await sha(i.value.trim())!==TCODE){er.textContent="코드가 달라요. 다시 확인해 주세요.";i.value="";i.focus();return}
+  box.innerHTML='<p>어느 수업을 열까요?</p><div class="tsel"><button type="button" data-m="k">🐣 유치부</button><button type="button" data-m="e">🎒 초등부</button></div>';
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{close();begin(b.dataset.m,{name:"선생님",cls:"수업",pin:""})})}};
+/* 다운로드(모사팝과 같은 방식): 앱 스토어 없이 바탕화면·홈 화면에 설치 */
+const btns=[q("#appBtn"),q("#introApp")].filter(Boolean),hide=()=>btns.forEach(b=>b.hidden=true),
+ ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),android=/Android/.test(ua),
+ inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)hide();
+addEventListener("appinstalled",()=>{window.__a2hs=null;hide();if(window.toast)toast("📲 알파토리가 바탕화면에 깔렸어요!")});
+function help(title,steps,note){const o=pop(title,[]),box=o.querySelector(".hbody");
+ box.innerHTML='<img class="hicon" src="icons/alphatory-192.png" alt="알파토리 아이콘"><ol></ol><p></p>';
+ steps.forEach(x=>{const li=document.createElement("li");li.textContent=x;box.querySelector("ol").appendChild(li)});box.querySelector("p").textContent=note}
+function install(){const p=window.__a2hs;
+ if(p){window.__a2hs=null;p.prompt();p.userChoice.then(c=>{if(c.outcome!=="accepted")window.__a2hs=p}).catch(()=>{});return}
+ const url=location.href.split("#")[0];
+ if(inApp&&android){location.href="intent://"+url.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end";return}
+ if(inApp&&/KAKAOTALK/i.test(ua)){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(url);return}
+ if(ios)return help("아이폰·아이패드에 알파토리 깔기",[inApp?"이 주소를 Safari에서 열어요":"공유 버튼 ⬆️ 을 눌러요 (안 보이면 ⋯ 버튼)",inApp?"공유 버튼 ⬆️ 을 눌러요":"아래로 내려 '홈 화면에 추가'를 눌러요",inApp?"'홈 화면에 추가' → '추가'를 눌러요":"오른쪽 위 '추가'를 눌러요"],"아이폰은 버튼 한 번으로 설치할 수 없어서 이렇게 추가해요.");
+ help("알파토리 앱 깔기",[android?"크롬 오른쪽 위 ⋮ 메뉴를 눌러요":"브라우저 메뉴(⋮ 또는 …)를 눌러요","'앱 설치' 또는 '홈 화면에 추가'를 눌러요","'설치'를 누르면 바탕화면에 아이콘이 생겨요"],"이미 깔았다면 바탕화면의 알파토리 아이콘을 눌러 주세요.")}
+btns.forEach(b=>b.onclick=()=>{try{SFX.pop()}catch(e){}install()});
 })();
 </script><script>(function(){
  var root=document.documentElement,busy=false,pend=0;
