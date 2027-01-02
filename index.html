@@ -352,7 +352,7 @@ body[class*="mode-"] .logobar{margin-bottom:8px;padding-top:8px;padding-bottom:8
 body[class*="mode-"] .lvl{margin-bottom:6px}
 body[class*="mode-"] .tabs{margin-bottom:8px}
 @media(min-width:900px){body[class*="mode-"] .wrap{max-width:none}}
-</style><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2"><link rel="icon" sizes="16x16 48x48 256x256" href="icons/%EC%95%8C%ED%8C%8C%ED%86%A0%EB%A6%AC.ico"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e6d62"><meta name="apple-mobile-web-app-title" content="알파토리">
+</style><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3"><link rel="icon" sizes="16x16 48x48 256x256" href="icons/%EC%95%8C%ED%8C%8C%ED%86%A0%EB%A6%AC.ico"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e6d62"><meta name="apple-mobile-web-app-title" content="알파토리">
 <script>window.__a2hs=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__a2hs=e});if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 <style>/* 상단바: 공지사항·다운로드·CLASS ONLY */
 .hbtns{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
@@ -1394,23 +1394,23 @@ function modal(title){const old=$(".hpop");if(old)old.remove();const o=document.
  o.innerHTML=`<div class="hbox"><h2></h2><div class="hbody"></div><button type="button" class="hok">닫기</button></div>`;o.querySelector("h2").textContent=title;
  o.onclick=e=>{if(e.target===o||e.target.closest(".hok"))o.remove()};const key=e=>{if(!o.isConnected)return removeEventListener("keydown",key,true);if(e.key==="Escape"){e.preventDefault();o.remove()}};addEventListener("keydown",key,true);o.onkeydown=e=>e.stopPropagation();document.body.appendChild(o);if(document.activeElement)document.activeElement.blur();return o}
 const sha=async t=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,"0")).join("");
-function askCode(then){const o=modal("🔒 수업용 코드를 입력하세요"),box=o.querySelector(".hbody");
- box.innerHTML='<form class="tform" autocomplete="off"><p>선생님만 열 수 있어요.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="수업용 코드" placeholder="수업용 코드"><button type="submit">들어가기</button><p class="terr" role="alert"></p></form>';
+function askCode(then){const o=modal("🔒 Enter the class code"),box=o.querySelector(".hbody");o.querySelector(".hok").textContent="Close";
+ box.innerHTML='<form class="tform" autocomplete="off"><p>For teachers only.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="Class code" placeholder="Class code"><button type="submit">Enter</button><p class="terr" role="alert"></p></form>';
  const f=box.querySelector("form"),i=f.querySelector("input");i.focus();
- f.onsubmit=async e=>{e.preventDefault();const good=await sha(i.value.trim())===TCODE;if(!o.isConnected)return;if(!good){f.querySelector(".terr").textContent="코드가 달라요. 다시 확인해 주세요.";i.value="";i.focus();return}o.remove();then()}}
+ f.onsubmit=async e=>{e.preventDefault();const good=await sha(i.value.trim())===TCODE;if(!o.isConnected)return;if(!good){f.querySelector(".terr").textContent="Wrong code. Please try again.";i.value="";i.focus();return}o.remove();then()}}
 function rows(id){return new Promise((ok,no)=>{let got=false;const cb="__cl"+Date.now(),sc=document.createElement("script"),end=()=>{clearTimeout(t);sc.remove();window[cb]=function(){}},t=setTimeout(()=>{end();no()},10000);
  window[cb]=r=>{got=true;end();if(!r||r.status==="error")return no();ok(r.table.rows.map(x=>x.c.map(c=>c&&c.v!=null?String(c.f!=null?c.f:c.v).trim():"")))};
  sc.onerror=()=>{end();no()};sc.onload=()=>{if(!got){end();no()}};sc.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?headers=1&tqx=out:json;responseHandler:"+cb+"&t="+Date.now();document.head.appendChild(sc)})}
 const enter=(cls,m)=>begin(m,{name:cls,cls,pin:"",teach:true});
-function classLogin(){const o=modal("🏫 반 로그인"),box=o.querySelector(".hbody");box.innerHTML="<p>반 목록을 불러오는 중…</p>";
- const noClass=msg=>{box.innerHTML=`<p></p><div class="tsel"><button type="button" data-m="k">🐣 유치부로 바로 들어가기</button><button type="button" data-m="e">🎒 초등부로 바로 들어가기</button></div>`;box.querySelector("p").textContent=msg;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{o.remove();enter("수업",b.dataset.m)})};
+function classLogin(){const o=modal("🏫 Class Login"),box=o.querySelector(".hbody");o.querySelector(".hok").textContent="Close";box.innerHTML="<p>Loading classes…</p>";
+ const noClass=msg=>{box.innerHTML=`<p></p><div class="tsel"><button type="button" data-m="k">🐣 Enter Kindergarten</button><button type="button" data-m="e">🎒 Enter Elementary</button></div>`;box.querySelector("p").textContent=msg;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{o.remove();enter("수업",b.dataset.m)})};
  rows(CSHEET).then(l=>{const cs=l.map(r=>({cls:r[0]||"",pin:r[1]||"",m:/초/.test(r[2]||"")?"e":"k",hide:r[3]||""})).filter(c=>c.cls&&c.pin&&!c.hide);
-  if(!cs.length)return noClass("시트에 등록된 반이 없어요.");
-  box.innerHTML='<form class="tform" autocomplete="off"><select aria-label="반"></select><input type="password" inputmode="numeric" maxlength="12" aria-label="반 비밀번호" placeholder="반 비밀번호"><button type="submit">수업 시작</button><p class="terr" role="alert"></p></form>';
-  const f=box.querySelector("form"),sel=f.querySelector("select"),i=f.querySelector("input");cs.forEach((c,j)=>sel.add(new Option(c.cls+(c.m==="e"?" (초등부)":" (유치부)"),j)));i.focus();
+  if(!cs.length)return noClass("No classes are registered yet.");
+  box.innerHTML='<form class="tform" autocomplete="off"><select aria-label="Class"></select><input type="password" inputmode="numeric" maxlength="12" aria-label="Class password" placeholder="Class password"><button type="submit">Start class</button><p class="terr" role="alert"></p></form>';
+  const f=box.querySelector("form"),sel=f.querySelector("select"),i=f.querySelector("input");cs.forEach((c,j)=>sel.add(new Option(c.cls+(c.m==="e"?" (Elementary)":" (Kindergarten)"),j)));i.focus();
   const norm=v=>/^\d{1,4}$/.test(v)?v.padStart(4,"0"):v;
-  f.onsubmit=e=>{e.preventDefault();const c=cs[+sel.value];if(norm(i.value.trim())!==norm(c.pin)){f.querySelector(".terr").textContent="반 비밀번호가 달라요.";i.value="";i.focus();return}o.remove();enter(c.cls,c.m)}},
- ()=>noClass("반 계정 목록을 아직 읽을 수 없어요. 아래에서 바로 들어갈 수 있어요."))}
+  f.onsubmit=e=>{e.preventDefault();const c=cs[+sel.value];if(norm(i.value.trim())!==norm(c.pin)){f.querySelector(".terr").textContent="Wrong class password.";i.value="";i.focus();return}o.remove();enter(c.cls,c.m)}},
+ ()=>noClass("The class list is not available yet. You can enter below."))}
 window.CLASSGATE=()=>askCode(classLogin);
 
 /* ---------- 홈: 큰 게임 버튼 ---------- */
