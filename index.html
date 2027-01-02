@@ -1449,9 +1449,9 @@ function askCode(then){const o=modal("🔒 Enter the class code"),box=o.querySel
  box.innerHTML='<form class="tform" autocomplete="off"><p>For teachers only.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="Class code" placeholder="Class code"><button type="submit">Enter</button><p class="terr" role="alert"></p></form>';
  const f=box.querySelector("form"),i=f.querySelector("input");i.focus();
  let busy=false;
- f.onsubmit=async e=>{e.preventDefault();if(busy)return;const err=f.querySelector(".terr"),code=i.value.trim();let good=false,msg="Wrong code. Please try again.";
-  if(CAPI){busy=true;err.textContent="Checking…";try{const r=await capi({action:"teacher",code});good=!!r.ok;msg=r.msg||msg}catch(x){msg="Cannot reach the server. Check the internet."}busy=false}else good=await sha(code)===TCODE;
-  if(!o.isConnected)return;if(!good){err.textContent=msg;i.value="";i.focus();return}o.remove();then()}}
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;const err=f.querySelector(".terr"),code=i.value.trim();if(!code){i.focus();return}let good=false,keep=false,msg="Wrong code. Please try again.";
+  if(CAPI){busy=true;err.textContent="Checking…";try{const r=await capi({action:"teacher",code});good=!!r.ok;msg=r.msg||msg}catch(x){keep=true;msg="Cannot reach the server. Check the internet."}busy=false}else good=await sha(code)===TCODE;
+  if(!o.isConnected)return;if(!good){err.textContent=msg;if(!keep)i.value="";i.focus();return}o.remove();then()}}
 function rows(id){return new Promise((ok,no)=>{let got=false;const cb="__cl"+Date.now(),sc=document.createElement("script"),end=()=>{clearTimeout(t);sc.remove();window[cb]=function(){}},t=setTimeout(()=>{end();no()},10000);
  window[cb]=r=>{got=true;end();if(!r||r.status==="error")return no();ok(r.table.rows.map(x=>x.c.map(c=>c&&c.v!=null?String(c.f!=null?c.f:c.v).trim():"")))};
  sc.onerror=()=>{end();no()};sc.onload=()=>{if(!got){end();no()}};sc.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?headers=1&tqx=out:json;responseHandler:"+cb+"&t="+Date.now();document.head.appendChild(sc)})}
@@ -1461,8 +1461,8 @@ function classLogin(){const o=modal("🏫 Class Login"),box=o.querySelector(".hb
  const ask=cs=>{if(!cs.length)return noClass("No classes are registered yet.");
   box.innerHTML='<form class="tform" autocomplete="off"><select aria-label="Class"></select><input type="password" inputmode="numeric" maxlength="12" aria-label="Class password" placeholder="Class password"><button type="submit">Start class</button><p class="terr" role="alert"></p></form>';
   const f=box.querySelector("form"),sel=f.querySelector("select"),i=f.querySelector("input");cs.forEach((c,j)=>sel.add(new Option(c.cls+(c.m==="e"?" (Elementary)":" (Kindergarten)"),j)));i.focus();let busy=false;
-  f.onsubmit=async e=>{e.preventDefault();if(busy)return;const c=cs[+sel.value],err=f.querySelector(".terr");busy=true;err.textContent="Checking…";let r;try{r=await capi({action:"login",cls:c.cls,pin:i.value.trim()})}catch(x){r={msg:"Cannot reach the server. Check the internet."}}busy=false;
-   if(!o.isConnected)return;if(!r.ok){err.textContent=r.msg||"Wrong class password.";i.value="";i.focus();return}o.remove();enter(c.cls,c.m)}};
+  f.onsubmit=async e=>{e.preventDefault();if(busy)return;const c=cs[+sel.value],err=f.querySelector(".terr"),pin=i.value.trim();if(!pin){i.focus();return}busy=true;err.textContent="Checking…";let r;try{r=await capi({action:"login",cls:c.cls,pin})}catch(x){r={keep:true,msg:"Cannot reach the server. Check the internet."}}busy=false;
+   if(!o.isConnected)return;if(!r.ok){err.textContent=r.msg||"Wrong class password.";if(!r.keep)i.value="";i.focus();return}o.remove();enter(c.cls,c.m)}};
  if(CAPI)return void capi({action:"list"}).then(r=>{if(!r.ok)throw 0;ask(r.classes)}).catch(()=>noClass("The class list is not available yet. You can enter below."));
  rows(CSHEET).then(l=>{const cs=l.map(r=>({cls:r[0]||"",pin:r[1]||"",m:/초/.test(r[2]||"")?"e":"k",hide:r[3]||""})).filter(c=>c.cls&&c.pin&&!c.hide);
   if(!cs.length)return noClass("No classes are registered yet.");
