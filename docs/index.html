@@ -151,7 +151,7 @@ body{min-height:100vh}
 .navbtns{display:flex;gap:6px}.navbtns .stat{background:var(--teal-deep);border:0;color:#fff;font-size:15px}.navbtns .ic{font-size:16px}
 .lvl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.lvl .bar{flex:1;min-width:90px;height:12px;border-radius:99px;background:var(--chip);overflow:hidden}.lvl .bar i{display:block;height:100%;background:var(--orange);transition:width .6s}
 .lvname{border:0;background:var(--pink);color:#fff;border-radius:99px;padding:3px 14px;font-family:var(--fd);font-size:18px}
-.hbody .lvg{list-style:none;margin:6px 0;padding:0;font-size:.86em;display:grid;gap:6px}.lvg li{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:14px;background:#f1f7f5;line-height:1.25}.lvg li .e{flex:none;width:58px;text-align:center;font-size:26px;letter-spacing:-.15em;white-space:nowrap}.lvg li .n{flex:1;min-width:0}.lvg li small{display:block;font-size:.75em;opacity:.7}.lvg li .x{font-size:.8em;white-space:nowrap;color:#0e6d62}.lvg li.done{opacity:.55}.lvg li.now{background:#fff3cf;box-shadow:inset 0 0 0 3px #ffcd4a}
+.hbody .lvg{list-style:none;margin:6px 0;padding:0;font-size:.86em;display:grid;gap:6px}.lvg li{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:14px;background:#f1f7f5;line-height:1.25}.lvg li .e{flex:none;width:58px;text-align:center;font-size:26px;letter-spacing:-.15em;white-space:nowrap}.lvg li .n{flex:1;min-width:0}.lvg li small{display:block;font-size:.75em;opacity:.7}.lvg li .x{font-size:.8em;white-space:nowrap;color:#0e6d62}.lvg li.done{opacity:.55}.lvg li.now{background:#fff3cf;box-shadow:inset 0 0 0 3px #ffcd4a}.hbody .lvnow{position:sticky;top:0;z-index:1;background:#0e6d62;color:#fff;border-radius:14px;padding:8px 14px;text-align:center;line-height:1.4}
 .lvl .stats{display:flex;gap:6px;flex-wrap:wrap}.pill{display:flex;gap:5px;align-items:center;background:var(--teal-deep);color:#fff;border-radius:99px;padding:4px 12px;font-size:17px}.pill small{font-size:10px;letter-spacing:.06em;opacity:.85}.pill:nth-child(2){background:var(--orange)}.pill:nth-child(3){background:var(--purple)}
 body.in-login .tabs,body.in-login .lvl,body.in-login .navbtns,body.in-login #who{display:none}
 /* ---- 모사식 로그인·BGM 버튼 ---- */
@@ -489,6 +489,9 @@ const LEVELS = [
 ];
 const LV_GATE=18,need=n=>LEVELS[Math.min(n,LEVELS.length-1)].xp;
 const lvl=()=>{let n=0;while(n<LEVELS.length-1&&S.xp>=need(n+1))n++;if(n>=LV_GATE&&!badgeList().every(b=>b.on))n=LV_GATE-1;return n+1};
+/* 다음 레벨 안내 한 줄 */
+function lvNext(){const l=lvl(),L=LEVELS[l];if(!L)return "☀️ 최고 레벨이에요!";if(S.xp<L.xp)return `다음 ${L.e} ${L.ko}까지 ${(L.xp-S.xp).toLocaleString()}점`;
+ const B=badgeList();return `🔒 배지를 모두 모으면 Lv.${l+1} ${L.e} ${L.en}! (${B.filter(b=>b.on).length}/${B.length})`}
 function head(){const k=TONE==="k";$("#lvl").innerHTML=`<button type="button" class="lvname" title="레벨 ${LEVELS.length}단계 보기">Lv.${lvl()} ${LEVELS[lvl()-1].e} ${LEVELS[lvl()-1].en}</button><div class="bar"><i style="width:${xpPct()}%"></i></div><div class="stats"><span class="pill"><small>${k?"STAR":"LEVEL UP"}</small>${S.pts}</span><span class="pill"><small>COMBO</small>${S.streak}</span><span class="pill"><small>STICKER</small>${Object.keys(S.stk).length}</span></div>`}
 function addPts(p){const q=TONE==="k"?1:p;S.pts+=q;S.xp+=p;return q}
 function stopAll(){clearTimeout(TM);cancelAnimationFrame(RAF);try{speechSynthesis.cancel()}catch(e){}}
@@ -575,7 +578,7 @@ function finish(o){view("play");const k=TONE==="k",p=o.total?o.good/o.total:0,bo
   ${o.stk&&o.stk.length?`<p>새 스티커: ${o.stk.map(L=>`<b style="color:${COL(L)};font-family:var(--fd);font-size:30px">${L}${L.toLowerCase()}</b>`).join(" ")}</p>`:""}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn primary" id="again">▶ 또 해요!</button><button class="btn" id="hm">홈으로</button></div></div>`}
  else{const gain=Math.round(o.pts);box.innerHTML=`<div class="panel res"><div class="big" style="font-size:70px">${p>=.9?"🏆":p>=.6?"🎉":"💪"}</div><h2>${o.title}</h2>
   <div class="rgrid"><div><b>${o.good}/${o.total}</b>정답</div><div><b>+${gain}</b>XP·점수</div><div><b>${o.maxc||0}</b>최고 콤보</div></div>
-  <div class="muted">Lv.${lvl()} | 다음 레벨까지</div><div class="xpbar"><i style="width:${xpPct()}%"></i></div>${o.sec?`<p class="muted">걸린 시간 ${o.sec}초</p>`:""}
+  <div class="muted">Lv.${lvl()} | ${lvNext()}</div><div class="xpbar"><i style="width:${xpPct()}%"></i></div>${o.sec?`<p class="muted">걸린 시간 ${o.sec}초</p>`:""}
   ${o.wr&&o.wr.length?`<p>다시 볼 글자: ${[...new Set(o.wr)].map(L=>`<b style="color:${COL(L)};font-family:var(--fd);font-size:26px">${L}${L.toLowerCase()}</b>`).join(" ")}</p>`:"<p>틀린 글자가 없어요! 완벽해요 ✨</p>"}
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn primary" id="again">▶ 한 판 더</button>${o.wr&&o.wr.length?`<button class="btn" id="rev">틀린 글자 보기</button>`:""}<button class="btn" id="hm">홈으로</button><button class="btn" id="sk">스티커·배지</button></div></div>`;
   if(o.wr&&o.wr.length)$("#rev").onclick=()=>{curL=o.wr[0];view("learn")};$("#sk").onclick=()=>view("stickers")}
@@ -674,7 +677,7 @@ function renderLearn(){const d=DATA[curL],box=$("#v-learn"),k=TONE==="k";const r
 /* 배지는 한 번 얻으면 S.bg에 남음(연속 출석이 끊기거나 코인을 써도 유지). S.bb=코인으로 산 배지 */
 function badgeList(){const got=Object.keys(S.stk).length,k=TONE==="k";S.bg=S.bg||{};
  const B=k?[{t:"⭐ 10개",on:S.pts>=10},{t:"⭐ 30개",on:S.pts>=30},{t:"⭐ 60개",on:S.pts>=60},...WK.slice(0,4).map(w=>({t:"🏅 "+w.n+" "+w.ls[0]+"~"+w.ls.slice(-1),on:w.ls.split("").every(L=>S.stk[L])})),{t:"👑 알파벳 박사",on:got>=26}]
- :[{t:"🪙 100점",on:S.pts>=100},{t:"🪙 300점",on:S.pts>=300},{t:"🪙 600점",on:S.pts>=600},{t:"🔥 5연속",on:S.best>=5},{t:"🔥 10연속",on:S.best>=10},{t:"📅 3일 연속 출석",on:S.days>=3},{t:"⚡ Lv.5",on:S.xp>=640},...WK.slice(0,4).map(w=>({t:"🏅 "+w.n+" "+w.ls[0]+"~"+w.ls.slice(-1),on:w.ls.split("").every(L=>S.stk[L])})),{t:"👑 A~Z 마스터",on:got>=26}];
+ :[{t:"🪙 100점",on:S.pts>=100},{t:"🪙 300점",on:S.pts>=300},{t:"🪙 600점",on:S.pts>=600},{t:"🔥 5연속",on:S.best>=5},{t:"🔥 10연속",on:S.best>=10},{t:"📅 3일 연속 출석",on:S.days>=3},{t:"⚡ Lv.5",on:S.xp>=need(4)},...WK.slice(0,4).map(w=>({t:"🏅 "+w.n+" "+w.ls[0]+"~"+w.ls.slice(-1),on:w.ls.split("").every(L=>S.stk[L])})),{t:"👑 A~Z 마스터",on:got>=26}];
  B.push({t:"🎮 게임 10판",on:S.games>=10},{t:"🏆 게임 50판",on:S.games>=50},{t:"🪙 코인 100개",on:(S.coins||0)>=100});
  B.forEach(b=>{b.on=!!(b.on||S.bg[b.t]||(S.bb&&S.bb[b.t]));if(b.on)S.bg[b.t]=1});return B}
 function renderStk(){const got=Object.keys(S.stk).length,k=TONE==="k";
@@ -1324,7 +1327,9 @@ function attend(){if(teach()||S.coinDay===today())return;S.coinDay=today();const
  o.querySelector(".hok").textContent="좋아요!";SFX.fan();confetti(90)}
 const _lvBegin=begin;begin=function(m,u){_lvBegin.apply(this,arguments);if(u.teach)return;
  /* 예전 이름(1주~4주)으로 산 배지 이어 주고, 얻은 배지를 저장 */
- S.bb=S.bb||{};Object.keys(S.bb).forEach(k=>{const n=k.replace(/([1-4])주/,"Unit $1");if(n!==k){S.bb[n]=1;delete S.bb[k]}});badgeList();save();head()};
+ S.bb=S.bb||{};Object.keys(S.bb).forEach(k=>{const n=k.replace(/([1-4])주/,"Unit $1");if(n!==k){S.bb[n]=1;delete S.bb[k]}});
+ /* 레벨 기준이 바뀌기 전(640점)에 받은 Lv.5 배지 지켜 주기(학생마다 한 번) */
+ S.bg=S.bg||{};if(!S.lv5k){S.lv5k=1;if(S.xp>=640)S.bg["⚡ Lv.5"]=1}badgeList();save();head()};
 const _begin=begin;begin=function(m,u){document.documentElement.classList.toggle("tclass",!!u.teach);
  /* 학생이 로그인한 채 수업 화면으로 오면 그 학생 기록·숙제와 끊기 */
  if(u.teach&&window.CLOUD){CLOUD.user=null;CLOUD.hw=[];CLOUD.hwId=""}const r=_begin.apply(this,arguments);if(u.teach)$("#who").textContent="🏫 "+u.name+(/수업$/.test(u.name)?"":" 수업");head();attend();return r};
@@ -1479,8 +1484,8 @@ new MutationObserver(()=>{if(!kid())return;const s=$("#v-play #slots"),t=$("#v-p
 /* ---------- 스티커·배지: 코인으로 잠긴 것 사기 ---------- */
 /* ---------- 레벨 안내 · 레벨업 알림 ---------- */
 function levelGuide(){const cur=lvl()-1,o=modal("🌰 레벨 "+LEVELS.length+"단계 ☀️"),box=o.querySelector(".hbody");
- box.innerHTML=`<p>문제를 풀고 게임을 하면 점수가 쌓이고 레벨이 올라가요. Lv.${LV_GATE+1}부터는 배지를 모두 모아야 해요.</p><ol class="lvg">${LEVELS.map((L,i)=>`<li class="${i<cur?"done":i===cur?"now":""}"><span class="e">${L.e}</span><span class="n">Lv.${i+1} ${L.en}<small>${L.ko}</small></span><span class="x">${i?(i>=LV_GATE?"🔒 ":"")+L.xp.toLocaleString()+"점":"시작"}</span></li>`).join("")}</ol>`;
- const now=box.querySelector(".now");if(now)box.scrollTop=Math.max(0,now.offsetTop-box.offsetTop-80)}
+ box.innerHTML=`<p>문제를 풀고 게임을 하면 점수가 쌓이고 레벨이 올라가요. Lv.${LV_GATE+1}부터는 배지를 모두 모아야 해요.</p>${teach()?"":`<p class="lvnow">레벨 점수 ${S.xp.toLocaleString()}점<br>${lvNext()}</p>`}<ol class="lvg">${LEVELS.map((L,i)=>`<li class="${i<cur?"done":i===cur?"now":""}"><span class="e">${L.e}</span><span class="n">Lv.${i+1} ${L.en}<small>${L.ko}</small></span><span class="x">${i?(i>=LV_GATE?"🔒 ":"")+L.xp.toLocaleString()+"점":"시작"}</span></li>`).join("")}</ol>`;
+ const now=box.querySelector(".now");if(now)box.scrollTop=Math.max(0,now.offsetTop-box.offsetTop-130)}
 $("#lvl").addEventListener("click",e=>{if(e.target.closest(".lvname"))levelGuide()});
 const _lvHead=head;head=function(){_lvHead.apply(this,arguments);if(teach())return;const n=lvl();
  if(n===LV_GATE&&S.xp>=need(LV_GATE)){const B=badgeList();$("#lvl .bar").insertAdjacentHTML("afterend",`<span class="muted lvgate">🔒 배지를 모두 모아야 Lv.${LV_GATE+1} (${B.filter(b=>b.on).length}/${B.length})</span>`)}
